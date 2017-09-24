@@ -105,7 +105,7 @@ Write a simple Lambda expression that consumes a Lambda Predicate expression</td
 <table>
 <tr><td>
 Read Introduction, Appendix B, and Chapter 1
-</td><td></td></tr>
+</td><td>Doing... Start Sunday 24 September</td></tr>
 <tr><td>
 Answer Chapter 1 Review Questions
 </td><td></td></tr>
