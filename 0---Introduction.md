@@ -121,3 +121,12 @@
 9.4 Declare and use an ArrayList of a given type </td><td></td></tr>
 <tr><td>
 Write a simple Lambda expression that consumes a Lambda Predicate expression</td><td></td></tr>
+</table>
+
+## Study Plan using the book
+
+<table>
+<tr><td>
+Read Introduction, Appendix B, and Chapter 1
+</td><td></></tr>
+</table>
