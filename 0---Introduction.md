@@ -26,9 +26,9 @@
 <tr><td>1. Java Basics</td><td></td>
 </tr><tr><td>
 1.1 Define the scope of variables </td></tr>
-<tr><td>1.2 Define the structure of a Java class</td></tr>
+<tr><td>1.2 Define the structure of a Java class</td><td></td></tr>
 <tr><td>1.3 Create executable Java applications with a main method; run a Java program from the command line; produce console output</td><td></td></tr>
-<tr><td>1.4 Import other Java packages to make them accessible in your code</td></tr>
+<tr><td>1.4 Import other Java packages to make them accessible in your code</td><td></td></tr>
 <tr><td>1.5 Compare and contrast the features and components of Java such as: platform independence, object orientation, encapsulation, etc.</td><td></td></tr>
 <tr><td>
 2. Working With Java Data Types </td><td></td></tr>
