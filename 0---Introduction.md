@@ -129,4 +129,43 @@ Write a simple Lambda expression that consumes a Lambda Predicate expression</td
 <tr><td>
 Read Introduction, Appendix B, and Chapter 1
 </td><td></td></tr>
+<tr><td>
+Answer Chapter 1 Review Questions
+</td><td></td></tr>
+<tr><td>
+Read Chapter 2
+</td><td></td></tr>
+<tr><td>
+Answer Chapter 2 Review Questions
+</td><td></td></tr>
+<tr><td>
+Read Chapter 3
+</td><td></td></tr>
+<tr><td>
+Answer Chapter 3 Review Questions
+</td><td></td></tr>
+<tr><td>
+Read Chapter 4
+</td><td></td></tr>
+<tr><td>
+Answer Chapter 4 Review Questions
+</td><td></td></tr>
+<tr><td>
+Read Chapter 5
+</td><td></td></tr>
+<tr><td>
+Answer Chapter 5 Review Questions
+</td><td></td></tr>
+<tr><td>
+Read Chapter 6
+</td><td></td></tr>
+<tr><td>
+Answer Chapter 6 Review Questions
+</td><td></td></tr>
+<tr><td>
+Take practice exams and practice with flashcards
+</td><td></td></tr>
+<tr><td>
+Take exam
+</td><td></td></tr>
 </table>
