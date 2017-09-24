@@ -1,3 +1,8 @@
-- https://coderanch.com/ . There are forums for others certifications.
-- https://www.selikoff.net/java-oca-8-programmer-i-study-guide/ . Book site.
-- http://education.oracle.com/pls/web_prod-plq-dad/db_pages.getpage?page_id=5001&get_params=p_exam_id:1Z0-808 . Exam page.
+- https://coderanch.com/  
+    - There are forums for others certifications.
+- https://www.selikoff.net/java-oca-8-programmer-i-study-guide/ 
+    - Book site.
+- http://education.oracle.com/pls/web_prod-plq-dad/db_pages.getpage?page_id=5001&get_params=p_exam_id:1Z0-808 
+    - Exam page.
+- http://spa.sybex.com/WileyCDA/redirect/go/ocajavase8
+    - **Free Online Learning Environment**
