@@ -7,6 +7,7 @@
 - Score to pass: 65%
 - Multiple choice
 - Price: US$ 245
+- you can reschedule the exam without penalty until up to 24 hours before.
 
 ### Exam Topics
 
