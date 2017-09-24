@@ -1,1 +1,2 @@
 - https://coderanch.com/ . There are forums for others certifications.
+- https://www.selikoff.net/java-oca-8-programmer-i-study-guide/ . Book site.
