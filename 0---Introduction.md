@@ -128,5 +128,5 @@ Write a simple Lambda expression that consumes a Lambda Predicate expression</td
 <table>
 <tr><td>
 Read Introduction, Appendix B, and Chapter 1
-</td><td></></tr>
+</td><td></td></tr>
 </table>
