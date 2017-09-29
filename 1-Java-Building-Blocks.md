@@ -87,3 +87,7 @@ private String name = "Fluffy";
 Java complains the number is out of range. And it is—for an int. However, we don't have an int. The solution is to add the character L to the number:
 long max = 3123456789L;  // now Java knows it is a long
 Alternatively, you could add a lowercase l to the number. But please use the uppercase L. The lowercase l looks like the number 1.
+- octal (digits 0–7), which uses the number 0 as a prefix—for example, 017
+- hexadecimal (digits 0–9 and letters A–F), which uses the number 0 followed by x or X as a prefix—for example, 0xFF
+- binary (digits 0–1), which uses the number 0 followed by b or B as a prefix—for example, 0b10
+- You won't need to convert between number systems on the exam. You'll have to recognize valid literal values that can be assigned to numbers.
