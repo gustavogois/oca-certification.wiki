@@ -36,3 +36,36 @@ The line with ferret is interesting in that it doesn't compile
 import java.util.*;
 import java.sql.*; // DOES NOT COMPILE
 ```
+- Now it works:
+```
+import java.util.Date;
+import java.sql.*;
+```
+- This command will add all the JARs to the class path that are in directoryWithJars. It won't include any JARs in the class path that are in a subdirectory of directoryWithJars
+```
+java -cp "C:\temp\directoryWithJars\*" myPackage.MyClass
+```
+- For this one, you would answer “Does not compile.” Since the code begins with line 1, you don't get to assume that valid imports were provided earlier
+```
+1: public class LineNumbers {
+2: public void method(ArrayList list) {
+3:  if (list.isEmpty()) { System.out.println("e");
+4:  } else { System.out.println("n");
+5: }  } }
+```
+# Constructors
+- There are two key points to note about the constructor: the name of the constructor matches the name of the class, and there's no return type
+- When you see a method name beginning with a capital letter and having a return type, pay special attention to it. It is not a constructor since there's a return type. It's a regular method that won't be called when you write new Chick()
+
+# INSTANCE INITIALIZER BLOCKS
+- Sometimes code blocks are inside a method. These are run when the method is called. Other times, code blocks appear outside a method. These are called instance initializers
+
+# ORDER OF INITIALIZATION
+- In the meantime, you need to remember:
+    - Fields and instance initializer blocks are run in the order in which they appear in the file.
+    - The constructor runs after all fields and instance initializer blocks have run
+- Order matters for the fields and blocks of code. You can't refer to a variable before it has been initialized:
+```
+{ System.out.println(name); }  // DOES NOT COMPILE
+private String name = "Fluffy";
+```
