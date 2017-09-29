@@ -81,3 +81,9 @@ private String name = "Fluffy";
 <tr><td>double</td><td>	64-bit floating-point value</td><td>	123.456</td></tr>
 <tr><td>char</td><td>	16-bit Unicode value</td><td>	'a'</td></tr>
 </table>
+
+- A float requires the letter f following the number so Java knows it is a float
+- long max = 3123456789;  // DOES NOT COMPILE
+Java complains the number is out of range. And it is—for an int. However, we don't have an int. The solution is to add the character L to the number:
+long max = 3123456789L;  // now Java knows it is a long
+Alternatively, you could add a lowercase l to the number. But please use the uppercase L. The lowercase l looks like the number 1.
