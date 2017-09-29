@@ -69,3 +69,15 @@ java -cp "C:\temp\directoryWithJars\*" myPackage.MyClass
 { System.out.println(name); }  // DOES NOT COMPILE
 private String name = "Fluffy";
 ```
+# Primitive Types
+<table>
+<tr><td>Keyword</td><td>	Type</td><td>	Example</td></tr>
+<tr><td>boolean</td><td>	true or false</td><td>	true</td></tr>
+<tr><td>byte</td><td>	8-bit integral value</td><td>	123</td></tr>
+<tr><td>short</td><td>	16-bit integral value</td><td>	123</td></tr>
+<tr><td>int</td><td>	32-bit integral value</td><td>	123</td></tr>
+<tr><td>long</td><td>	64-bit integral value</td><td>	123</td></tr>
+<tr><td>float</td><td>	32-bit floating-point value</td><td>	123.45f</td></tr>
+<tr><td>double</td><td>	64-bit floating-point value</td><td>	123.456</td></tr>
+<tr><td>char</td><td>	16-bit Unicode value</td><td>	'a'</td></tr>
+</table>
