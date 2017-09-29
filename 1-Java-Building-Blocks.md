@@ -105,3 +105,24 @@ int million2 = 1_000_000;
 # Reference Types
 
 - Primitive types will give you a compiler error if you attempt to assign them null
+- Primitives do not have methods
+
+# DECLARING MULTIPLE VARIABLES
+
+- You can also declare and initialize multiple variables in the same statement. 
+- int num, String value; // DOES NOT COMPILE
+- The third statement is not legal. Java does not allow you to declare two different types in the same statement. Wait a minute! Variables d1 and d2 are the same type. They are both of type double. Although that's true, it still isn't allowed. If you want to declare multiple variables in the same statement, they must share the same type declaration and not repeat it. double d1, d2; would have been legal.
+```
+boolean b1, b2;
+String s1 = "1", s2;
+double d1, double d2;
+int i1; int i2;
+int i3; i4;
+```
+
+# Identifiers
+The same rules for identifiers apply to anything you are free to name, including variables, methods, classes, and fields.
+There are only three rules to remember for legal identifiers:
+- The name must begin with a letter or the symbol $ or _.
+- Subsequent characters may also be numbers.
+- You cannot use the same name as a Java reserved word
