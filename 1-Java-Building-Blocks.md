@@ -160,3 +160,17 @@ void	volatile	while
 <tr><td>char</td><td>	'\u0000' (NUL)</td></tr>
 <tr><td>All object references (everything else)</td><td>	null</td></tr>
 </table>
+
+# Garbage Colector
+
+- An object is no longer reachable when one of two situations occurs:
+    - The object no longer has any references pointing to it.
+    - All references to the object have gone out of scope.
+
+- FINALIZE()
+    - Java allows objects to implement a method called finalize() that might get called. This method gets called if the garbage collector tries to collect the object. If the garbage collector doesn't run, the method doesn't get called. If the garbage collector fails to collect the object and tries to run it again later, the method doesn't get called a second time.
+- Just keep in mind that it might not get called and that it definitely won't be called twice.
+
+# General
+
+- On the OCP exam, you'll learn that it is possible to write code that does not run everywhere. For example, you might refer to a file in a specific directory. If you get asked on the OCA exam, the answer is that the same class files run everywhere.
