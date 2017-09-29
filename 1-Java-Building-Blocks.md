@@ -126,3 +126,15 @@ There are only three rules to remember for legal identifiers:
 - The name must begin with a letter or the symbol $ or _.
 - Subsequent characters may also be numbers.
 - You cannot use the same name as a Java reserved word
+- Don't worry—you won't need to memorize the full list of reserved words.
+- abstract	assert	boolean	break	byte
+case	catch	char	class	const*
+continue	default	do	double	else
+enum	extends	false	final	finally
+float	for	goto*	if	implements
+import	instanceof	int	interface	long
+native	new	null	package	private
+protected	public	return	short	static
+strictfp	super	switch	synchronized	this
+throw	throws	transient	true	try
+void	volatile	while
