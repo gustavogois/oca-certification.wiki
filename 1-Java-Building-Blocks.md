@@ -138,3 +138,25 @@ protected	public	return	short	static
 strictfp	super	switch	synchronized	this
 throw	throws	transient	true	try
 void	volatile	while
+
+# LOCAL VARIABLES
+
+- Local variables must be initialized before use. They do not have a default value and contain garbage data until initialized
+```
+4: public int notValid() {
+5:  int y = 10;
+6:  int x;
+7:  int reply = x + y; // DOES NOT COMPILE
+8:  return reply;
+9: } 
+```
+- Instance and class variables do not require you to initialize them. As soon as you declare these variables, they are given a default value. You'll need to memorize everything in table 1.2 except the default value of char. To make this easier, remember that the compiler doesn't know what value to use and so wants the simplest type it can give the value: null for an object and 0/false for a primitive.
+
+<table>
+<tr><td>Variable type</td><td>	Default initialization value</td></tr>
+<tr><td>boolean</td><td>	false</td></tr>
+<tr><td>byte, short, int, long</td><td>	0 (in the type's bit-length)</td></tr>
+<tr><td>float, double</td><td>	0.0 (in the type's bit-length)</td></tr>
+<tr><td>char</td><td>	'\u0000' (NUL)</td></tr>
+<tr><td>All object references (everything else)</td><td>	null</td></tr>
+</table>
