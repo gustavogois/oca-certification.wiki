@@ -91,3 +91,17 @@ Alternatively, you could add a lowercase l to the number. But please use the upp
 - hexadecimal (digits 0–9 and letters A–F), which uses the number 0 followed by x or X as a prefix—for example, 0xFF
 - binary (digits 0–1), which uses the number 0 followed by b or B as a prefix—for example, 0b10
 - You won't need to convert between number systems on the exam. You'll have to recognize valid literal values that can be assigned to numbers.
+- The last thing you need to know about numeric literals is a feature added in Java 7. You can have underscores in numbers to make them easier to read:
+```
+int million1 = 1000000;
+int million2 = 1_000_000;
+```
+- We'd rather be reading the latter one because the zeroes don't run together. You can add underscores anywhere except at the beginning of a literal, the end of a literal, right before a decimal point, or right after a decimal point. Let's look at a few examples:
+    - double notAtStart = _1000.00;        // DOES NOT COMPILE
+    - double notAtEnd = 1000.00_;          // DOES NOT COMPILE
+    - double notByDecimal = 1000_.00;      // DOES NOT COMPILE
+    - double annoyingButLegal = 1_00_0.0_0;  // this one compiles
+
+# Reference Types
+
+- Primitive types will give you a compiler error if you attempt to assign them null
