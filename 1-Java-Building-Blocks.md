@@ -174,3 +174,15 @@ void	volatile	while
 # General
 
 - On the OCP exam, you'll learn that it is possible to write code that does not run everywhere. For example, you might refer to a file in a specific directory. If you get asked on the OCA exam, the answer is that the same class files run everywhere.
+
+# Review Questions / Study
+
+- Identifiers Names Rules
+    - the dot (.) is not allowed in identifiers
+    - variables are not allowed to begin with a digit
+
+- protected void finalize()
+
+- Attention! builders have no return, not even void!
+
+- Java DON'T allows operator overloading
