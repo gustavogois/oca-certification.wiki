@@ -88,6 +88,102 @@ The short-circuit operators (&&, ||) are nearly identical to the logical operato
 booleanExpression ? expression1 : expression2
 ```
 
+# Switch
+
+Data types supported by switch statements include the following:
+- int and Integer
+- byte and Byte
+- short and Short
+- char and Character
+- int and Integer
+- String
+- enum values
+For the exam, we recommend you memorize this list. Note that boolean and long, and their associated wrapper classes, are not supported by switch statements
+
+- The values in each case statement must be compile-time constant values of the same data type as the switch value. This means you can use only literals, enum constants, or final constant variables of the same data type. By final constant, we mean that the variable must be marked with the final modifier and initialized with a literal value in the same expression in which it is declared.
+- Another thing you might notice is that the default block is not at the end of the switch statement. There is no requirement that the case or default statements be in a particular order, unless you are going to have pathways that reach multiple sections of the switch block in a single execution.
+- For example, given the following switch statement, notice which case statements will compile and which will not:
+```
+private int getSortOrder(String firstName, final String lastName) {
+  String middleName = "Patricia";
+  final String suffix = "JR";
+  int id = 0;
+  switch(firstName) {
+    case "Test":
+      return 52;
+  case middleName:       // DOES NOT COMPILE
+    id = 5;
+      break;
+  case suffix:
+    id = 0;
+      break;
+  case lastName:  // DOES NOT COMPILE
+    id = 8;
+      break;
+  case 5:  // DOES NOT COMPILE
+    id = 7;
+      break;
+  case 'J':  // DOES NOT COMPILE
+    id = 10;
+      break;
+  case java.time.DayOfWeek.SUNDAY:  // DOES NOT COMPILE
+    id=15;
+      break;
+  }
+    return id;
+}
+```
+- It compiles:
+```
+int j = 0;
+switch(j) {
+}
+```
+cases and default are optional
+
+# The for statement
+
+Variables declared in the initialization block of a for loop have limited scope and are only accessible within the for loop. Be wary of any exam questions in which a variable declared within the initialization block of a for loop is available outside the loop. Alternatively, variables declared before the for loop and assigned a value in the initialization block may be used outside the for loop because their scope precedes the for loop creation.
+    
+Let's tackle some examples for illustrative purposes:
+- Creating an Infinite Loop
+```
+for( ; ; ) {
+  System.out.println("Hello World");}
+```
+it will in fact compile and run without issue
+    
+for( ; ) and for( ) will not compile.
+
+- Adding Multiple Terms to the for Statement
+```
+int x = 0;
+for(long y = 0, z = 4; x < 5 && y < 10; x++, y++) {
+  System.out.print(y + " ");
+}
+System.out.print(x);
+```
+- Redeclaring a Variable in the Initialization Block
+```
+int x = 0;
+for(long y = 0, x = 4; x < 5 && y < 10; x++, y++) {   // DOES NOT COMPILE
+  System.out.print(x + " ");
+}
+```
+it does not compile because of the initialization block
+
+- Using Incompatible Data Types in the Initialization Block
+```
+for(long y = 0, int x = 4; x < 5 && y<10; x++, y++) {   // DOES NOT COMPILE
+  System.out.print(x + " ");
+}
+```
+
+# BREAK AND CONTINUE
+
+- break statement transfers the flow of control out to the enclosing statement
+- the continue statement transfers control to the boolean expression that determines if the loop should continue
+
 # Notes for the OCA Exam
 
 - For the OCA exam, though, you are not required to be able to take the modulus of a negative integer or a floating-point number.
@@ -111,10 +207,5 @@ if(x) {  // DOES NOT COMPILE
   …
 }
 ```
-- It compiles:
-```
-int j = 0;
-switch(j) {
-}
-```
-cases and default are optional
+- For the OCA exam, the only members of the Collections framework that you need to be aware of are List and ArrayList.
+- When you see a for-each loop on the exam, make sure the right-hand side is an array or Iterable object and the left-hand side has a matching type
