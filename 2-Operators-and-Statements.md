@@ -209,3 +209,32 @@ if(x) {  // DOES NOT COMPILE
 ```
 - For the OCA exam, the only members of the Collections framework that you need to be aware of are List and ArrayList.
 - When you see a for-each loop on the exam, make sure the right-hand side is an array or Iterable object and the left-hand side has a matching type
+
+# Review Questions / Study
+
+- Não compila, pela atribuição a String.
+```
+String message = x > 10 ? "Greater than" : false;
+```
+- São diferentes!
+```
+(byte) a + b
+```
+```
+(byte) (a + b)
+```
+- * e % possuem a mesma ordem de precedência, portanto será da esquerda pra direita
+- Resultado é "success"
+```
+3: int x1 = 50, x2 = 75;
+4: boolean b = x1 >= x2;
+5: if(b = true) System.out.println("Success");
+6: else System.out.println("Failure");
+```
+- The variable y is declared within the body of the do-while statement, so it is out of scope on line 6. Line 6 generates a compiler error
+```
+3: do {
+4:   int y = 1;
+5:   System.out.print(y++ + " ");
+6: } while(y <= 10);
+```
