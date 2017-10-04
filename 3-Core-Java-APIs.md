@@ -82,4 +82,93 @@ System.out.println(string.indexOf("al", 5));     // -1
 int substring(int beginIndex)
 int substring(int beginIndex, int endIndex)
 ```
+- toLowerCase() and toUpperCase()
+    - Assinaturas
+```
+String toLowerCase(String str)
+String toUpperCase(String str)
+```
+    - Exemplos
+```
+String string = "animals";
+System.out.println(string.toUpperCase());  // ANIMALS
+System.out.println("Abc123".toLowerCase());  // abc123
+```
+- equals() and equalsIgnoreCase()
+    - The equals() method checks whether two String objects contain exactly the same characters in the same order. The equalsIgnoreCase() method checks whether two String objects contain the same characters with the exception that it will convert the characters' case if needed.
+    - Assinaturas:
+```
+boolean equals(String str)
+boolean equalsIgnoreCase(String str)
+```
+    - Exemplos:
+```
+System.out.println("abc".equals("ABC"));  // false
+System.out.println("ABC".equals("ABC"));  // true
+System.out.println("abc".equalsIgnoreCase("ABC"));  // true
+```
+- startsWith() and endsWith()
+    - Assinaturas:
+```
+boolean startsWith(String prefix)
+boolean endsWith(String suffix)
+```
+    - Exemplos:
+```
+System.out.println("abc".startsWith("a")); // true
+System.out.println("abc".startsWith("A")); // false
+System.out.println("abc".endsWith("c")); // true
+System.out.println("abc".endsWith("a")); // false
+```
+- contains()
+    - Assinaturas:
+```
+boolean contains(String str)
+```
+    - Exemplos:
+```
+System.out.println("abc".contains("b")); // true
+System.out.println("abc".contains("B")); // false
+```
+- replace()
+    - There's a version that takes char parameters as well as a version that takes CharSequence parameters. A CharSequence is a general way of representing several classes, including String and StringBuilder. It's called an interface, which we'll cover in Chapter 5, “Class Design.”
+    - Assinaturas:
+```
+String replace(char oldChar, char newChar)
+String replace(CharSequence oldChar, CharSequence newChar)
+```
+    - Exemplos:
+```
+System.out.println("abcabc".replace('a', 'A')); // AbcAbc
+System.out.println("abcabc".replace("a", "A")); // AbcAbc
+```
+- trim()
+    - In terms of the exam, whitespace consists of spaces along with the \t (tab) and \n (newline) characters. Other characters, such as \r (carriage return), are also included in what gets trimmed
+    - Assinaturas:
+```
+public String trim()
+```
+    - Exemplos:
+```
+System.out.println("abc".trim());           // abc
+System.out.println("\t   a b c\n".trim()); // a b c
+```
+## StringBuilder
 
+- Unlike the String class, StringBuilder is not immutable.
+- **When we chained String method calls, the result was a new String with the answer. Chaining StringBuilder objects doesn't work this way. Instead, the StringBuilder changes its own state and returns a reference to itself!**
+- What do you think this example prints?
+```
+4: StringBuilder a = new StringBuilder("abc");
+5: StringBuilder b = a.append("de");
+6: b = b.append("f").append("g");
+7: System.out.println("a=" + a);
+8: System.out.println("b=" + b);
+```
+Did you say both print "abcdefg"? Good
+- There are three ways to construct a StringBuilder:
+```
+StringBuilder sb1 = new StringBuilder();
+StringBuilder sb2 = new StringBuilder("animal");
+StringBuilder sb3 = new StringBuilder(10);
+```
