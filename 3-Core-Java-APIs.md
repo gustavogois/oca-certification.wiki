@@ -172,3 +172,111 @@ StringBuilder sb1 = new StringBuilder();
 StringBuilder sb2 = new StringBuilder("animal");
 StringBuilder sb3 = new StringBuilder(10);
 ```
+### IMPORTANT STRINGBUILDER METHODS
+- charAt(), indexOf(), length(), and substring()
+    - These four methods work exactly the same as in the String class. Be sure you can identify the output of this example:
+```
+StringBuilder sb = new StringBuilder("animals");
+String sub = sb.substring(sb.indexOf("a"), sb.indexOf("al"));
+int len = sb.length();
+char ch = sb.charAt(6);
+System.out.println(sub + " " + len + " " + ch);
+```
+The correct answer is anim 7 s
+    
+Notice that substring() returns a String rather than a StringBuilder. That is why sb is not changed. substring() is really just a method that inquires about where the substring happens to be.
+- append()
+    - Assinaturas:
+        - StringBuilder append(String str)
+        - Temos mais de 10 outras:
+```
+StringBuilder sb = new StringBuilder().append(1).append('c');
+sb.append("-").append(true);
+System.out.println(sb);      // 1c-true
+```
+- insert()
+    -  Just like append(), there are lots of method signatures for different types.
+```
+StringBuilder insert(int offset, String str)
+```
+```
+3: StringBuilder sb = new StringBuilder("animals");
+4: sb.insert(7, "-");                   // sb = animals-
+5: sb.insert(0, "-");                   // sb = -animals-
+6: sb.insert(4, "-");                   // sb = -ani-mals
+7: System.out.println(sb);
+```
+- delete() and deleteCharAt()
+```
+StringBuilder delete(int start, int end)
+StringBuilder deleteCharAt(int index)
+```
+```
+StringBuilder sb = new StringBuilder("abcdef");
+sb.delete(1, 3);                  // sb = adef
+sb.deleteCharAt(5);                   // throws an exception
+```
+However, the remaining value is only four characters long, so it throws a StringIndexOutOfBoundsException
+- reverse()
+```
+StringBuilder reverse()
+```
+```
+StringBuilder sb = new StringBuilder("ABC");
+sb.reverse();
+System.out.println(sb);
+```
+- toString()
+```
+String toString()
+```
+```
+String s = sb.toString();
+```
+### STRINGBUILDER VS. STRINGBUFFER
+- StringBuffer does the same thing but more slowly because it is thread safe. You'll learn about threads for the OCP exam. In theory, you don't need to know about StringBuffer on the exam at all. However, we bring this up anyway, since an older question might still be left on the exam.
+
+## Understanding Equality
+
+- Let's now visit the more complex and confusing scenario, String equality, made so in part because of the way the JVM reuses String literals:
+```
+String x = "Hello World";
+String y = "Hello World";
+System.out.println(x == y);    // true
+```
+```
+String x = "Hello World";
+String z = " Hello World".trim();
+System.out.println(x == z); // false
+```
+In this example, we don't have two of the same String literal. Although x and z happen to evaluate to the same string, one is computed at runtime. Since it isn't the same at compile-time, a new String object is created.
+```
+String x = new String("Hello World");
+String y = "Hello World";
+System.out.println(x == y); // false
+```
+```
+String x = "Hello World";
+String z = " Hello World".trim();
+System.out.println(x.equals(z)); // true
+```
+This works because the authors of the String class implemented a standard method called equals to check the values inside the String rather than the String itself. If a class doesn't have an equals method, Java determines whether the references point to the same object—which is exactly what == does. 
+# Understanding Java Arrays
+- If we didn't want to use a String for some reason, we could use an array of char primitives directly:
+```
+char[] letters;
+```
+- The most common way to create an array looks like this:
+```
+int[] numbers1 = new int[3];
+```
+- Another way to create an array is to specify all the elements it should start out with:
+```
+int[] numbers2 = new int[] {42, 55, 99};
+```
+- As a shortcut, Java lets you write this:
+```
+int[] numbers2 = {42, 55, 99};
+```
+This approach is called an anonymous array. It is anonymous because you don't specify the type and size.
+- 
