@@ -279,4 +279,42 @@ int[] numbers2 = new int[] {42, 55, 99};
 int[] numbers2 = {42, 55, 99};
 ```
 This approach is called an anonymous array. It is anonymous because you don't specify the type and size.
-- 
+- Finally, you can type the [] before or after the name, and adding a space is optional. This means that all four of these statements do the exact same thing:
+```
+int[] numAnimals;
+int [] numAnimals2;
+int numAnimals3[];
+int numAnimals4 [];
+```
+- A primeira são dois arrays de inteiros, a segunda é um array e um int:
+```
+int[] ids, types;
+int ids[], types;
+```
+- Atenção ao que acontece na impressão do array e também no equals (é um object! Não avalia o conteúdo do array...)
+```
+public class ArrayType {
+  public static void main(String args[]) {
+    String [] bugs = { "cricket", "beetle", "ladybug" };
+    String [] alias = bugs;
+    System.out.println(bugs.equals(alias));     // true
+    System.out.println(bugs.toString()); // [Ljava.lang.String;@160bc7c0
+} }
+```
+- Since Java 5, Java has provided a method that prints an array nicely: java.util.Arrays.toString(bugs) would print [cricket, beetle, ladybug]. The exam tends not to use it because most of the questions on arrays were written a long time ago. Regardless, this is a useful method when testing your own code.
+- Um array de Strings does not allocate space for the String objects. Instead, it allocates space for a reference to where the objects are really stored.
+- As a quick review, what do you think this array points to?
+```
+class Names {
+  String names[];
+}
+```
+The answer is null. The code never instantiated the array so it is just a reference variable to null. 
+- Line 7 (abaixo) is where this gets interesting. From the point of view of the compiler, this is just fine. A StringBuilder object can clearly go in an Object[]. The problem is that we don't actually have an Object[]. We have a String[] referred to from an Object[] variable. At runtime, the code throws an ArrayStoreException. You don't need to memorize the name of this exception, but you do need to know that the code will throw an exception.
+```
+3: String[] strings = { "stringValue" };
+4: Object[] objects = strings;
+5: String[] againStrings = (String[]) objects;
+6: againStrings[0] = new StringBuilder();   // DOES NOT COMPILE
+7: objects[0] = new StringBuilder();        // careful!
+```
