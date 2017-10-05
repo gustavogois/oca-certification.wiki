@@ -515,3 +515,81 @@ System.out.println(Arrays.toString(array)); // new robin
 for(String b: list)			// new Robin
     System.out.print(b + " ");
 ```
+## Sorting
+- Sorting an ArrayList is very similar to sorting an array. You just use a different helper class:
+```
+List<Integer> numbers = new ArrayList<>();
+numbers.add(99);
+numbers.add(5);
+numbers.add(81);
+Collections.sort(numbers);
+System.out.println(numbers); [5, 81, 99]
+```
+# Working with Dates and Times
+- As with an ArrayList, you need an import statement to work with the date and time classes. Most of them are in the java.time package.
+- When working with dates and times, the first thing to do is decide how much information you need. The exam gives you three choices:
+    - LocalDate Contains just a date—no time and no time zone. A good example of LocalDate is your birthday this year. It is your birthday for a full day regardless of what time it is.
+    - LocalTime Contains just a time—no date and no time zone. A good example of LocalTime is midnight. It is midnight at the same time every day.
+    - LocalDateTime Contains both a date and time but no time zone. A good example of LocalDateTime is “the stroke of midnight on New Year's.” Midnight on January 2 isn't nearly as special, and clearly an hour after midnight isn't as special either.
+```
+System.out.println(LocalDate.now());
+System.out.println(LocalTime.now());
+System.out.println(LocalDateTime.now());
+```
+- Both of these examples create the same date:
+```
+LocalDate date1 = LocalDate.of(2015, Month.JANUARY, 20);
+LocalDate date2 = LocalDate.of(2015, 1, 20);
+```
+For months in the new date and time methods, Java counts starting from 1 like we human beings do
+- When creating a time, you can choose how detailed you want to be. You can specify just the hour and minute, or you can add the number of seconds. You can even add nanoseconds if you want to be very precise. (A nanosecond is a billionth of a second—you probably won't need to be that specific.)
+```
+LocalTime time1 =  LocalTime.of(6, 15);               // hour and minute
+LocalTime time2 =  LocalTime.of(6, 15, 30);          // + seconds
+LocalTime time3 =  LocalTime.of(6, 15, 30, 200);     // + nanoseconds
+```
+- We can combine dates and times:
+```
+LocalDateTime dateTime1 = LocalDateTime.of(2015, Month.JANUARY, 20, 6, 15, 30);
+LocalDateTime dateTime2 = LocalDateTime.of(date1, time1);
+```
+- The date and time classes have private constructors to force you to use the static methods. The exam creators may try to throw something like this at you:
+```
+LocalDate d = new LocalDate(); // DOES NOT COMPILE
+```
+- Another trick is to see what happens when you pass invalid numbers to of(). For example:
+```
+LocalDate.of(2015, Month.JANUARY, 32)     // throws DateTimeException
+```
+## Manipulating Dates and Times
+```
+12: LocalDate date = LocalDate.of(2014, Month.JANUARY, 20);
+13: System.out.println(date);          // 2014-01-20
+14: date = date.plusDays(2);
+15: System.out.println(date);          // 2014-01-22
+16: date = date.plusWeeks(1);
+17: System.out.println(date);          // 2014-01-29
+18: date = date.plusMonths(1);
+19: System.out.println(date);          // 2014-02-28
+20: date = date.plusYears(5);
+21: System.out.println(date);          // 2019-02-28
+```
+- When you have a lot of manipulations to make, this chaining comes in handy. There are two ways the exam creators can try to trick you. What do you think this prints?
+```
+LocalDate date = LocalDate.of(2020, Month.JANUARY, 20);
+date.plusDays(10);
+System.out.println(date);
+```
+It prints January 20, 2020. Adding 10 days was useless because we ignored the result. Whenever you see immutable types, pay attention to make sure the return value of a method call isn't ignored.
+- The exam also may test to see if you remember what each of the date and time objects includes. Do you see what is wrong here?
+```
+LocalDate date = LocalDate.of(2020, Month.JANUARY, 20);
+date = date.plusMinutes(1);     // DOES NOT COMPILE
+```
+- If you do need to communicate across time zones, ZonedDateTime handles them.
+
+# Fora do exame, mas útil
+- This topic isn't on the exam, but merging varargs with ArrayList conversion allows you to create an ArrayList in a cool way:
+```
+List<String> list = Arrays.asList("one", "two");
+```
