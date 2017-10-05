@@ -504,3 +504,14 @@ Line 8 specifies the type of the array and does what we actually want. The advan
 26: list.remove(1);     // throws UnsupportedOperation Exception
 ```
 Line 21 converts the array to a List. Note that it isn't the java.util.ArrayList we've grown used to. It is a fixed-size, backed version of a List.
+- Veja este exercício que eu fiz:
+```
+String[] array = { "hawk", "robin" };     // [hawk, robin]
+List<String> list = Arrays.asList(array); // returns fixed size list
+System.out.println(list.size());     // 2
+//list.set(1, "test");          // [hawk, test]
+array[0] = "new";               // [new, test]
+System.out.println(Arrays.toString(array)); // new robin
+for(String b: list)			// new Robin
+    System.out.print(b + " ");
+```
