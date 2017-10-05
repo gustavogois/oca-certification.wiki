@@ -706,3 +706,101 @@ System.out.println(time);          // 11:22
 List<String> list = Arrays.asList("one", "two");
 ```
 - You've probably noticed by now that a Period is a day or more of time. There is also Duration, which is intended for smaller units of time. For Duration, you can specify the number of days, hours, minutes, seconds, or nanoseconds. And yes, you could pass 365 days to make a year, but you really shouldn't—that's what Period is for. Duration isn't on the exam since it roughly works the same way as Period. It's good to know it exists, though.
+
+# Dúvidas / Erros:
+
+- What is the result of the following code?
+```
+7: StringBuilder sb = new StringBuilder();
+8: sb.append("aaa").insert(1, "bb").insert(4, "ccc");
+9: System.out.println(sb);
+```
+abbaccca
+    
+insert em uma posição não apenas insere na posição, mas "empurra" o resto. Ou seja, não excluí nada
+
+- Java does not allow you to compare String and StringBuilder using ==. NÃO é possível: 
+```
+StringBuilder b = "rumble";
+```
+
+- length() de String
+```
+String letters = "abcdef";
+System.out.println(letters.length());
+```
+
+- length de array
+```
+int length = c.length;
+```
+	
+- ArrayList não possuí length, apenas size()
+
+- substring() has two forms. The first takes the index to start with and the index to stop immediately before. The second takes just the index to start with and goes to the end of the String.
+
+- StringBuilder:
+    - delete funciona como substring: vai até o index final - 1
+    - insert, como já visto, empurra o resto
+```
+StringBuilder numbers = new StringBuilder("0123456789");
+numbers.delete(2,  8);
+numbers.append("-").insert(2, "+");
+System.out.println(numbers);
+01+89–
+```
+
+- Ilegal! 
+```
+    - String beans[] = new beans[6];
+```
+- Although it is legal to leave out the size for later dimensions of a multidimensional array, the first one is required. 
+```
+    int[][] java = new int[][];
+```
+
+- Permitido!
+```
+    - char[]c = new char[2];
+```
+
+- Both an array and ArrayList are ordered and have indexes.
+
+- An array does not override equals() and so uses object equality. ArrayList does override equals() and defines it as the same elements in the same order. Two ArrayLists with the same content are equal, MAS Two arrays with the same content are NOT equal.
+
+- Converting from an array to an ArrayList uses Arrays.asList(names). There is no asList() method on an array instance. Errado:
+```
+6: String [] names = {"Tom", "Dick", "Harry"};
+7: List<String> list = names.asList();
+```
+
+- Resp: After sorting, hex contains [30, 3A, 8, FF]. Remember that numbers sort before letters and strings sort alphabetically (no exercício, trabalhar melhor essa ordenação). This makes 30 come before 8. A binary search correctly finds 8 at index 2 and 3A at index 1. It cannot find 4F but notices it should be at index 2. The rule when an item isn't found is to negate that index and subtract 1. Therefore, we get –2–1, which is –3.
+```
+List<String> hex = Arrays.asList("30", "8", "3A", "FF");
+Collections.sort(hex);
+int x = Collections.binarySearch(hex, "8");
+int y = Collections.binarySearch(hex, "3A");
+int z = Collections.binarySearch(hex, "4F");
+System.out.println(x + " " + y + " " + z);
+```
+
+- Resp.: Ao tentar atribuir um null para int, para imprimir, ocorre uma NullPointerException
+```
+4: List<Integer> ages = new ArrayList<>();
+5: ages.add(Integer.parseInt("5"));
+6: ages.add(Integer.valueOf("6"));
+7: ages.add(7);
+8: ages.add(null);
+9: for (int age : ages) System.out.print(age);
+```
+
+- Resp.: Código compila, mas temos uma RunTimeException
+```
+LocalDate date = LocalDate.of(2018, Month.APRIL, 40);
+System.out.println(date.getYear() + " " + date.getMonth() + " "
++ date.getDayOfMonth());
+```
+
+- Dates are Immutable!
+
+- Rever Formatação de Datas
