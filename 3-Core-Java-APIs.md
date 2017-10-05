@@ -588,8 +588,121 @@ date = date.plusMinutes(1);     // DOES NOT COMPILE
 ```
 - If you do need to communicate across time zones, ZonedDateTime handles them.
 
+## Converting to a long
+- LocalDate and LocalDateTime have a method to convert them into long equivalents in relation to 1970. What's special about 1970? That's what UNIX started using for date standards, so Java reused it. And don't worry—you don't have to memorize the names for the exam.
+    - LocalDate has toEpochDay(), which is the number of days since January 1, 1970.
+    - LocalDateTime has toEpochTime(), which is the number of seconds since January 1, 1970.
+    - LocalTime does not have an epoch method. Since it represents a time that occurs on any date, it doesn't make sense to compare it in 1970.
+
+## Period
+
+```
+public static void main(String[] args) {
+  LocalDate start = LocalDate.of(2015, Month.JANUARY, 1);
+  LocalDate end = LocalDate.of(2015, Month.MARCH, 30);
+  Period period = Period.ofMonths(1);               // create a period
+  performAnimalEnrichment(start, end, period);
+}
+private static void performAnimalEnrichment(LocalDate start, LocalDate end,
+  Period period) {               // uses the generic period
+  LocalDate upTo = start;
+  while (upTo.isBefore(end)) {
+    System.out.println("give new toy: " + upTo);
+    upTo = upTo.plus(period);     // adds the period
+  }}
+```
+- There are five ways to create a Period class:
+```
+Period annually = Period.ofYears(1);               // every 1 year
+Period quarterly = Period.ofMonths(3);               // every 3 months
+Period everyThreeWeeks = Period.ofWeeks(3);          // every 3 weeks
+Period everyOtherDay = Period.ofDays(2);          // every 2 days
+Period everyYearAndAWeek = Period.of(1, 0, 7);          // every year and 7 days
+```
+- There's one catch. You cannot chain methods when creating a Period. The following code looks like it is equivalent to the everyYearAndAWeek example, but it's not. Only the last method is used because the Period.ofXXX methods are static methods.
+```
+Period wrong = Period.ofYears(1).ofWeeks(1);          // every week
+```
+This tricky code is really like writing the following:
+```
+Period wrong = Period.ofYears(1);
+wrong = Period.ofWeeks(7);
+```
+## FORMATTING DATES AND TIMES
+- The date and time classes support many methods to get data out of them:
+```
+LocalDate date = LocalDate.of(2020, Month.JANUARY, 20);
+System.out.println(date.getDayOfWeek());     // MONDAY
+System.out.println(date.getMonth());          // JANUARY
+System.out.println(date.getYear());          // 2020
+System.out.println(date.getDayOfYear());     // 20
+```
+- We could use this information to display information about the date. However, it would be more work than necessary. Java provides a class called DateTimeFormatter to help us out. Unlike the LocalDateTime class, DateTimeFormatter can be used to format any type of date and/or time object. What changes is the format. DateTimeFormatter is in the package java.time.format.
+```
+LocalDate date = LocalDate.of(2020, Month.JANUARY, 20);
+LocalTime time = LocalTime.of(11, 12, 34);
+LocalDateTime dateTime = LocalDateTime.of(date, time);System.out.println(date.format(DateTimeFormatter.ISO_LOCAL_DATE));
+System.out.println(time.format(DateTimeFormatter.ISO_LOCAL_TIME));
+System.out.println(dateTime.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
+```
+```
+DateTimeFormatter shortDateTime =
+  DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT);
+System.out.println(shortDateTime.format(dateTime));     // 1/20/20
+System.out.println(shortDateTime.format(date));      // 1/20/20
+System.out.println(
+  shortDateTime.format(time)); // UnsupportedTemporalTypeException
+```
+The last line throws an exception because a time cannot be formatted as a date
+- There are two predefined formats that can show up on the exam: SHORT and MEDIUM. The other predefined formats involve time zones, which are not on the exam.
+```
+LocalDate date = LocalDate.of(2020, Month.JANUARY, 20);
+LocalTime time = LocalTime.of(11, 12, 34);
+LocalDateTime dateTime = LocalDateTime.of(date, time);
+DateTimeFormatter shortF = DateTimeFormatter
+   .ofLocalizedDateTime(FormatStyle.SHORT);
+DateTimeFormatter mediumF = DateTimeFormatter
+  .ofLocalizedDateTime(FormatStyle.MEDIUM);
+System.out.println(shortF.format(dateTime));     // 1/20/20 11:12 AM
+System.out.println(mediumF.format(dateTime));     // Jan 20, 2020 11:12:34 AM
+```
+- If you don't want to use one of the predefined formats, you can create your own. For example, this code spells out the month:
+```
+DateTimeFormatter f = DateTimeFormatter.ofPattern("MMMM dd, yyyy, hh:mm");
+System.out.println(dateTime.format(f));     // January 20, 2020, 11:12
+```
+- Before we look at the syntax, know you are not expected to memorize what different numbers of each symbol mean. The most you will need to do is recognize the date and time pieces.
+    - MMMM M represents the month. The more Ms you have, the more verbose the Java output. For example, M outputs 1, MM outputs 01, MMM outputs Jan, and MMMM outputs January.
+    - Dd
+        - d represents the date in the month. As with month, the more ds you have, the more verbose the Java output. dd means to include the leading zero for a single-digit month.
+        - , Use , if you want to output a comma (this also appears after the year).
+    - Yyyy y represents the year. yy outputs a two-digit year and yyyy outputs a four-digit year.
+Hh
+        - h represents the hour. Use hh to include the leading zero if you're outputting a single-digit hour.
+        - : Use : if you want to output a colon.
+    - Mm m represents the minute.
+- Let's do a quick review. Can you figure out which of these lines will throw an exception?
+```
+4: DateTimeFormatter f = DateTimeFormatter.ofPattern("hh:mm");
+5: f.format(dateTime);
+6: f.format(date);
+7: f.format(time);
+```
+If you get this question on the exam, think about what the symbols represent. We have h for hour and m for minute. Remember M (uppercase) is month and m (lowercase) is minute. We can only use this formatter with objects containing times. Therefore, line 6 will throw an exception.
+
+## PARSING DATES AND TIMES
+- Now that you know how to convert a date or time to a formatted String, you'll find it easy to convert a String to a date or time. Just like the format() method, the parse() method takes a formatter as well. If you don't specify one, it uses the default for that type.
+```
+DateTimeFormatter f = DateTimeFormatter.ofPattern("MM dd yyyy");
+LocalDate date = LocalDate.parse("01 02 2015", f);
+LocalTime time = LocalTime.parse("11:22");
+System.out.println(date);          // 2015-01-02
+System.out.println(time);          // 11:22
+```
+
 # Fora do exame, mas útil
 - This topic isn't on the exam, but merging varargs with ArrayList conversion allows you to create an ArrayList in a cool way:
 ```
 List<String> list = Arrays.asList("one", "two");
 ```
+- You've probably noticed by now that a Period is a day or more of time. There is also Duration, which is intended for smaller units of time. For Duration, you can specify the number of days, hours, minutes, seconds, or nanoseconds. And yes, you could pass 365 days to make a year, but you really shouldn't—that's what Period is for. Duration isn't on the exam since it roughly works the same way as Period. It's good to know it exists, though.
