@@ -377,3 +377,107 @@ ArrayList<String> list5 = new ArrayList<>();
 boolean add(E element)
 void add(int index, E element)
 ```
+- Perceba que é possível criar um ArrayList sem especificar seu tipo:
+```
+ArrayList list = new ArrayList();
+list.add("hawk");          // [hawk]
+list.add(Boolean.TRUE);    // [hawk, true]
+System.out.println(list);  // [hawk, true]
+```
+This is okay because we didn't specify a type for ArrayList; therefore, the type is Object, which includes everything except primitives.
+- Não compila:
+```
+ArrayList<String> safer = new ArrayList<>();
+safer.add("sparrow");
+safer.add(Boolean.TRUE);    // DOES NOT COMPILE
+```
+- Now let's try adding multiple values to different positions.
+```
+4: List<String> birds = new ArrayList<>();
+5: birds.add("hawk");            // [hawk]
+6: birds.add(1, "robin");        // [hawk, robin]
+7: birds.add(0, "blue jay");     // [blue jay, hawk, robin]
+8: birds.add(1, "cardinal");     // [blue jay, cardinal, hawk, robin]
+9: System.out.println(birds);    // [blue jay, cardinal, hawk, robin]
+```
+### remove()
+- The remove() methods remove the first matching value in the ArrayList or remove the element at a specified index. The method signatures are as follows:
+```
+boolean remove(Object object)
+E remove(int index)
+```
+This time the boolean return value tells us whether a match was removed. The E return type is the element that actually got removed.
+    
+Since calling remove() with an int uses the index, an index that doesn't exist will throw an exception.
+### set()
+- The set() method changes one of the elements of the ArrayList without changing the size.
+```
+E set(int index, E newElement)
+```
+The E return type is the element that got replaced.
+### isEmpty() and size()
+```
+boolean isEmpty()
+int size()
+```
+- as with StringBuilder, we don't use the capacity in determining size or length. After adding elements, the size becomes positive and it is no longer empty.
+```
+System.out.println(birds.isEmpty());     // true
+System.out.println(birds.size());     // 0
+birds.add("hawk");                    // [hawk]
+birds.add("hawk");                    // [hawk, hawk]
+System.out.println(birds.isEmpty());     // false
+System.out.println(birds.size());     // 2
+```
+### clear()
+- The clear() method provides an easy way to discard all elements of the ArrayList. The method signature is as follows:
+```
+void clear()
+```
+### contains()
+- The contains() method checks whether a certain value is in the ArrayList. The method signature is as follows:
+```
+boolean contains(Object object)
+```
+- This method calls equals() on each element of the ArrayList to see whether there are any matches. Since String implements equals(), this works out well.
+```
+List<String> birds = new ArrayList<>();
+birds.add("hawk");                         // [hawk]
+System.out.println(birds.contains("hawk")); // true
+System.out.println(birds.contains("robin")); // false
+```
+### equals()
+- Finally, ArrayList has a custom implementation of equals() so you can compare two lists to see if they contain the same elements in the same order.
+```
+boolean equals(Object object)
+```
+# Wrapper Classes
+- Classes:
+    - boolean	Boolean	new Boolean(true)
+    - byte	Byte	new Byte((byte) 1)
+    - short	Short	new Short((short) 1)
+    - int	Integer	new Integer(1)
+    - long	Long	new Long(1)
+    - float	Float	new Float(1.0)
+    - double	Double	new Double(1.0)
+    - char	Character	new Character('c')
+- You don't need to know much about the constructors or intValue() type methods for the exam because autoboxing has removed the need for them (see the next section).
+- There are also methods for converting a String to a primitive or wrapper class. You do need to know these methods. The parse methods, such as parseInt(), return a primitive, and the valueOf() method returns a wrapper class.
+```
+int primitive = Integer.parseInt("123");
+Integer wrapper = Integer.valueOf("123");
+```
+If the String passed in is not valid for the given type, Java throws an exception. In these examples, letters and dots are not valid for an integer value:
+```
+int bad1 = Integer.parseInt("a");               // throws NumberFormatException
+Integer bad2 = Integer.valueOf("123.45");       // throws NumberFormatException
+```
+- Before you worry, the exam won't make you recognize that the method parseInt() is used rather than parseInteger(). You simply need to be able to recognize the methods when put in front of you. Also, the Character class doesn't participate in the parse/valueOf methods. Since a String is made up of characters, you can just call charAt() normally.
+# Autoboxing
+- Since Java 5, you can just type the primitive value and Java will convert it to the relevant wrapper class for you. This is called autoboxing. 
+- On line 4, we add a null to the list. This is legal because a null reference can be assigned to any reference variable. On line 5, we try to unbox that null to an int primitive. This is a problem. Java tries to get the int value of null. Since calling any method on null gives a NullPointerException, that is just what we get. Be careful when you see null in relation to autoboxing.
+```
+3: List<Integer> heights = new ArrayList<>();
+4: heights.add(null);
+5: int h = heights.get(0);          // NullPointerException
+```
