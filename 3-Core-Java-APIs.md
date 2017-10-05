@@ -318,3 +318,62 @@ The answer is null. The code never instantiated the array so it is just a refere
 6: againStrings[0] = new StringBuilder();   // DOES NOT COMPILE
 7: objects[0] = new StringBuilder();        // careful!
 ```
+- Lembrar que length é uma propriedade
+```
+4: String[] mammals = {"monkey", "chimp", "donkey"};
+5: System.out.println(mammals.length);           // 3
+```
+- To make sure you understand how length works, what do you think this prints?
+```
+String[] birds = new String[6];
+System.out.println(birds.length);
+```
+The answer is 6. Even though all 6 elements of the array are null, there are still 6 of them. length does not consider what is in the array; it only considers how many slots have been allocated.
+- É preciso importar a classe Arrays de java.util
+- Numbers sort before letters and uppercase sorts before lowercase
+## Searching
+- Java also provides a convenient way to search—but only if the array is already sorted.
+- Binary search rules
+    - Target element found in sorted array - Index of match
+    - Target element not found in sorted array - Negative value showing one smaller than the ­negative of index, where a match needs to be inserted to preserve sorted order
+    - Unsorted array - A surprise—this result isn't predictable
+- Let's try out these rules with an example:
+```
+3: int[] numbers = {2,4,6,8};
+4: System.out.println(Arrays.binarySearch(numbers, 2)); // 0
+5: System.out.println(Arrays.binarySearch(numbers, 4)); // 1
+6: System.out.println(Arrays.binarySearch(numbers, 1)); // -1
+7: System.out.println(Arrays.binarySearch(numbers, 3)); // -2
+8: System.out.println(Arrays.binarySearch(numbers, 9)); // -5
+```
+- multidimensional
+```
+int[][] differentSize = {{1, 4}, {3}, {9,8,7}};
+```
+- Another way to create an asymmetric array is to initialize just an array's first dimension, and define the size of each array component in a separate statement:
+```
+int [][] args = new int[4][];
+args[0] = new int[5];
+args[1] = new int[3];
+```
+## ArrayList
+- Também necessita do import de java.util
+- there are three ways to create an ArrayList:
+```
+ArrayList list1 = new ArrayList();
+ArrayList list2 = new ArrayList(10);
+ArrayList list3 = new ArrayList(list2);
+```
+The second says to create an ArrayList containing a specific number of slots, but again not to assign any
+- Java 5 allows you to tell the compiler what the type would be by specifying it between < and >. Starting in Java 7, you can even omit that type from the right side. The < and > are still required, though. This is called the diamond operator because <> looks like a diamond.
+```
+ArrayList<String> list4 = new ArrayList<String>();
+ArrayList<String> list5 = new ArrayList<>();
+```
+- Before reading any further, you are going to see something new in the method signatures: a “class” named E. Don't worry—it isn't really a class. E is used by convention in generics to mean “any class that this array can hold.” If you didn't specify a type when creating the ArrayList, E means Object. Otherwise, it means the class you put between < and >.
+### add()
+- Don't worry about the boolean return value. It always returns true. It is there because other classes in the collections family need a return value in the signature when adding an element.
+```
+boolean add(E element)
+void add(int index, E element)
+```
