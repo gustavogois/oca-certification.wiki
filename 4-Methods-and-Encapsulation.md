@@ -142,7 +142,7 @@ public class Koala {
     System.out.println(count);
   }
 }
-``´
+```
 We said that the JVM basically calls Koala.main() to get the program started. You can do this too. We can have a KoalaTester that does nothing but call the main() method.
 ```
 public class KoalaTester {
