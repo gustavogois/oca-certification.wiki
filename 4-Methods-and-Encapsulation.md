@@ -66,6 +66,12 @@ walk(1, null);     // throws a NullPointerException
 ```
 Since null isn't an int, Java treats it as an array reference that happens to be null. It just passes on the null array object to walk. Then the walk() method throws an exception because it tries to determine the length of null.
 
+# Applying Access Modifiers
+
+- private: Only accessible within the same class
+- default (package private) access: private and other classes in the same package
+- protected: default access and child classes
+- public: protected and classes in the other packages
 
 
 
