@@ -420,3 +420,85 @@ public String getValue() {
 }
 ```
 There's no rule that says we have to return the same type as we are storing. String is safe to return because it is immutable in the first place.
+
+# Writing Simple Lambdas
+
+- Functional programming is a way of writing code more declaratively. You specify what you want to do rather than dealing with the state of objects. You focus more on expressions than loops.
+- A lambda expression is a block of code that gets passed around. You can think of a lambda expression as an anonymous method. It has parameters and a body just like full-fledged methods do, but it doesn't have a name like a real method.
+- In other words, a lambda expression is like a method that you can pass as if it were a variable.
+- Only the simplest lambda expressions are on the OCA exam.
+
+## A Lambda Example
+
+Meta: Imprimir todos os animais de uma lista, de acordo com um critério
+
+1) Classe Animal
+```
+public class Animal {
+  private String species;
+  private boolean canHop;
+  private boolean canSwim;
+  public Animal(String speciesName, boolean hopper, boolean swimmer) {
+    species = speciesName;
+    canHop = hopper;
+    canSwim = swimmer;
+  }
+   public boolean canHop() { return canHop; }
+   public boolean canSwim() { return canSwim; }
+   public String toString() { return species; }
+}
+```
+2) We plan to write a lot of different checks, so we want an interface
+Interface CheckTrait
+```
+public interface CheckTrait {
+  boolean test(Animal a);
+}
+```
+3) The first thing we want to check is whether the Animal can hop
+Class CheckIfHopper implements CheckTrait
+```
+public class CheckIfHopper implements CheckTrait {
+  public boolean test(Animal a) {
+    return a.canHop();
+  }
+}
+```
+4) Now we have everything that we need to write our code to find the Animals that hop
+TraditionalSearch
+```
+1: public class TraditionalSearch {
+2:   public static void main(String[] args) {
+3:     List<Animal> animals = new ArrayList<Animal>();  // list of animals
+4:     animals.add(new Animal("fish", false, true));
+5:     animals.add(new Animal("kangaroo", true, false));
+6:     animals.add(new Animal("rabbit", true, false));
+7:     animals.add(new Animal("turtle", false, true));
+8:
+9:     print(animals, new CheckIfHopper());      // pass class that does check
+10:   }
+11:  private static void print(List<Animal> animals, CheckTrait checker) {
+12:     for (Animal animal : animals) {
+13:       if (checker.test(animal))               // the general check
+14:         System.out.print(animal + " ");
+15:     }
+16:     System.out.println();
+17:   }
+18: }
+```
+Now what happens if we want to print the Animals that swim? Sigh. We need to write another class CheckIfSwims. Granted, it is only a few lines. Then we need to add a new line under line 9 that instantiates that class. That's two things just to do another check.
+Why can't we just specify the logic we care about right here?
+    
+5) Basta alterar a linha
+```
+//print(animals, new CheckIfHopper());      // pass class that does check
+```
+Por
+```
+print(animals, a -> a.canHop());
+print(animals, a -> a.canSwim());
+```
+How about Animals that cannot swim?
+```
+print(animals, a -> ! a.canSwim());
+```
