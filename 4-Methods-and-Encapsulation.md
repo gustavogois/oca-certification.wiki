@@ -361,5 +361,62 @@ Torchie
 1
 constructor
 ```
+Again, rule 1 doesn't apply because there is no superclass. Rule 2 tells us to look at the static variables and static initializers—lines 4 and 5, in that order. Line 5 outputs 0. Now that the statics are out of the way, the main() method can run. Next, we can use rule 3 to run the instance variables and instance initializers. Here that is lines 2 and 3, which output Torchie. Finally, rule 4 says to run the constructor—in this case, lines 7–9, which output constructor.
 
+# CREATING IMMUTABLE CLASSES
 
+One step in making a class immutable is to omit the setters. 
+```
+public class ImmutableSwan {
+  private int numberEggs;
+  public ImmutableSwan(int numberEggs) {
+    this.numberEggs = numberEggs;
+  }
+  public int getNumberEggs() {
+    return numberEggs;
+  } }
+```
+In this example, we don't have a setter. We do have a constructor that allows a value to be set. Remember, immutable is only measured after the object is constructed. Immutable classes are allowed to have values. They just can't change after instantiation.
+
+## Return Types in Immutable Classes
+
+When you are writing an immutable class, be careful about the return types. On the surface, this class appears to be immutable since there is no setter:
+```
+public class NotImmutable {
+   private StringBuilder builder;
+   public NotImmutable(StringBuilder b) {
+     builder = b;
+   }
+   public StringBuilder getBuilder() {
+     return builder;
+   } }
+```
+The problem is that it isn't really. Consider this code snippet:
+```
+StringBuilder sb = new StringBuilder("initial");
+NotImmutable problem = new NotImmutable(sb);
+sb.append(" added");
+StringBuilder gotBuilder = problem.getBuilder();
+gotBuilder.append(" more");
+System.out.println(problem.getBuilder());
+```
+This outputs "initial added more"—clearly not what we were intending. The problem is that we are just passing the same StringBuilder all over. The caller has a reference since it was passed to the constructor. Anyone who calls the getter gets a reference too.
+    
+A solution is to make a copy of the mutable object. This is called a defensive copy.
+```
+public Mutable(StringBuilder b) {
+  builder = new StringBuilder(b);
+}
+public StringBuilder getBuilder() {
+  return new StringBuilder(builder);
+}
+```
+Now the caller can make changes to the initial sb object and it is fine. Mutable no longer cares about that object after the constructor gets run. The same goes for the getter: callers can change their StringBuilder without affecting Mutable.
+    
+Another approach for the getter is to return an immutable object:
+```
+public String getValue() {
+  return builder.toString();
+}
+```
+There's no rule that says we have to return the same type as we are storing. String is safe to return because it is immutable in the first place.
