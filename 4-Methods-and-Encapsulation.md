@@ -676,3 +676,127 @@ B. The two valid ways to do this are import static java.util.Collections.*; and 
     - c. 81
     - d. Compiler error on line 9.
     - e. Compiler error on a different line.
+    
+B. Since Java is pass-by-value and the variable on line 8 never gets reassigned, it stays as 9. In the method square, x starts as 9. y becomes 81 and then x gets set to –1. Line 9 does set result to 81. However, we are printing out value and that is still 9.
+
+- Which of the following are output by the following code? (Choose all that apply)
+```
+public class StringBuilders {
+  public static StringBuilder work(StringBuilder a, StringBuilder b) {
+    a = new StringBuilder(“a”);
+    b.append(“b”);
+    return a;
+  }
+  public static void main(String[] args) {
+    StringBuilder s1 = new StringBuilder(“s1”);
+    StringBuilder s2 = new StringBuilder(“s2”);
+    StringBuilder s3 = work(s1, s2);
+    System.out.println(“s1 = ” + s1);
+    System.out.println(“s2 = ” + s2);
+    System.out.println(“s3 = ” + s3);
+  }
+}
+```
+B, D, E. Since Java is pass-by-reference, assigning a new object to a does not change the caller. Calling append() does affect the caller because both the method parameter and caller have a reference to the same object. Finally, returning a value does pass the reference to the caller for assignment to s3.
+
+- Which of these classes compile and use a default constructor? (Choose all that apply)
+```
+public class Bird { }
+public class Bird { public bird() {} }
+public class Bird { public bird(String name) {} }
+public class Bird { public Bird() {} }
+public class Bird { Bird(String name) {} }
+public class Bird { private Bird(int age) {} }
+public class Bird { void Bird() { }
+```
+A, G. Options B and C don't compile because the constructor name must match the classname. Since Java is case sensitive, these don't match. Options D, E, and F all compile and provide one user-defined constructor. Since a constructor is coded, a default constructor isn't supplied. Option G defines a method, but not a constructor. Option A does not define a constructor, either. Since no constructor is coded, a default constructor is provided for options A and G.
+
+- What is the result of the following?
+```
+1: public class Order {
+2:   String value = "t";
+3:   { value += "a"; }
+4:   { value += "c"; }
+5:   public Order() {
+6:     value += "b";
+7:   }
+8:   public Order(String s) {
+9:     value += s;
+10:  }
+11:  public static void main(String[] args) {
+12:    Order order = new Order("f");
+13:    order = new Order();
+14:    System.out.println(order.value);
+15:  } }
+```
+tacb. Line 4 instantiates an Order. Java runs the declarations and instance initializers first in the order they appear. This sets value to tacf. Line 5 creates another Order and initializes value to tacb. The object on line 5 is stored in the same variable line 4 used. This makes the object created on line 4 unreachable. When value is printed, it is the instance variable in the object created on line 5.
+
+- What is the result of the following class?
+```
+1: import java.util.function.*;
+2:
+3: public class Panda {
+4:   int age;
+5:   public static void main(String[] args) {
+6:     Panda p1 = new Panda();
+7:     p1.age = 1;
+8:     check(p1, p -> p.age < 5);
+9:   }
+10:   private static void check(Panda panda, Predicate<Panda> pred) {
+11:     String result = pred.test(panda) ? "match" : "not match";
+12:     System.out.print(result);
+13: } }
+```
+match. This code is correct. Line 8 creates a lambda expression that checks if the age is less than 5. Since there is only one parameter and it does not specify a type, the parentheses around the type parameter are optional. Line 10 uses the Predicate interface, which declares a test() method.
+
+- What is the result of the following code?
+```
+1: interface Climb {
+2:   boolean isTooHigh(int height, int limit);
+3: }
+4:
+5: public class Climber {
+6:   public static void main(String[] args) {
+7:   check((h, l) -> h.append(l).isEmpty(), 5);
+8:   }
+9:   private static void check(Climb climb, int height) {
+10:    if (climb.isTooHigh(height, 10))
+11:      System.out.println("too high");
+12:    else
+13:      System.out.println("ok");
+14:  }
+15: }
+```
+Compiler error on line 7. The interface takes two int parameters. The code on line 7 attempts to use them as if one is a StringBuilder. It is tricky to use types in a lambda when they are implicitly specified. Remember to check the interface for the real type.
+
+- Which of the following lambda expressions can fill in the blank? (Choose all that apply)
+```
+List<String> list = new ArrayList<>();
+list.removeIf(___________________);
+```
+    - s -> s.isEmpty()
+    - s -> {s.isEmpty()}
+    - s -> {s.isEmpty();}
+    - s -> {return s.isEmpty();}
+    - String s -> s.isEmpty()
+    - (String s) -> s.isEmpty()
+    
+A, D, F. removeIf() expects a Predicate, which takes a parameter list of one parameter using the specified type. Options B and C are incorrect because they do not use the return keyword. It is required inside braces for lambda bodies. Option E is incorrect because it is missing the parentheses around the parameter list. This is only optional for a single parameter with an inferred type.
+
+- Which lambda can replace the MySecret class to return the same value? (Choose all that apply)
+```
+interface Secret {
+  String magic(double d);
+}
+class MySecret implements Secret {
+  public String magic(double d) {
+    return "Poof";
+  }
+}
+```
+    - caller((e) -> "Poof");
+    - caller((e) -> {"Poof"});
+    - caller((e) -> { String e = ""; "Poof" });
+    - caller((e) -> { String e = ""; return "Poof"; });
+    - caller((e) -> { String e = ""; return "Poof" });
+    - caller((e) -> { String f = ""; return "Poof"; });
