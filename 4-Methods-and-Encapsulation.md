@@ -607,10 +607,10 @@ For the OCA exam, you only need to know how to implement lambda expressions that
 # Exercises
 
 Which of the following compile? (Choose all that apply)
-a. final static void method4() { }
-b. public final int void method() { }
-c. private void int method() { }
-d. static final void method3() { }
-e. void final method() {}
-f. void public method() { }
-Resp. A, D. Options A and D are correct because the optional specifiers are allowed in any order. Options B and C are incorrect because they each have two return types. Options E and F are incorrect because the return type is before the optional specifier and access modifier, respectively.
+    a. final static void method4() { }
+    b. public final int void method() { }
+    c. private void int method() { }
+    d. static final void method3() { }
+    e. void final method() {}
+    f. void public method() { }
+    Resp. A, D. Options A and D are correct because the optional specifiers are allowed in any order. Options B and C are incorrect because they each have two return types. Options E and F are incorrect because the return type is before the optional specifier and access modifier, respectively.
