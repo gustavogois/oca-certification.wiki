@@ -502,3 +502,104 @@ How about Animals that cannot swim?
 ```
 print(animals, a -> ! a.canSwim());
 ```
+
+This code uses a concept called deferred execution. Deferred execution means that code is specified now but will run later. In this case, later is when the print() method calls it.
+
+## Como isso funciona?
+ 
+- We are passing this lambda as the second parameter of the print() method. That method expects a CheckTrait as the second parameter. Since we are passing a lambda instead, Java tries to map our lambda to that interface:
+boolean test(Animal a);
+- Since that interface's method takes an Animal, that means the lambda parameter has to be an Animal. And since that interface's method returns a boolean, we know the lambda returns a boolean.
+
+## Syntax
+
+These two lines do the exact same thing:
+```
+a -> a.canHop()
+(Animal a) -> { return a.canHop(); }
+```
+The first example, shown in Figure 4.5, has three parts:
+- Specify a single parameter with the name a
+- The arrow operator to separate the parameter and body
+- A body that calls a single method and returns the result of that method
+    
+The second example also has three parts; it's just more verbose:
+- Specify a single parameter with the name a and stating the type is Animal. O tipo é opcional.
+- The arrow operator to separate the parameter and body
+- A body that has one or more lines of code, including a semicolon and a return statement. o return e o ; são necessários porque é um bloco.
+    
+The parentheses can only be omitted if there is a single parameter and its type is not explicitly stated. Java does this because developers commonly use lambda expressions this way and they can do as little typing as possible.
+    
+It shouldn't be news to you that we can omit braces when we only have a single statement. We did this with if statements and loops already. What is different here is that the rules change when you omit the braces. Java doesn't require you to type return or use a semicolon when no braces are used. This special shortcut doesn't work when we have two or more statements. At least this is consistent with using {} to create blocks of code elsewhere.
+    
+Let's look at some examples of valid lambdas. Pretend that there are valid interfaces that can consume a lambda with zero, one, or two String parameters.
+```
+3: print(() -> true);                                       // 0 parameters
+4: print(a -> a.startsWith("test"));                        // 1 parameter
+5: print((String a) -> a.startsWith("test"));               // 1 parameter
+6: print((a, b) -> a.startsWith("test"));                   // 2 parameters
+7: print((String a, String b) -> a.startsWith("test"));     // 2 parameters
+```
+Now let's make sure you can identify invalid syntax. Do you see what's wrong with each of these?
+```
+print(a, b -> a.startsWith("test"));                       // DOES NOT COMPILE
+print(a -> { a.startsWith("test"); });               // DOES NOT COMPILE
+print(a -> { return a.startsWith("test") });         // DOES NOT COMPILE
+```
+There is one more issue you might see with lambdas. We've been defining an argument list in our lambda expressions. Since Java doesn't allow us to redeclare a local variable, the following is an issue:
+```
+(a, b) -> { int a = 0; return 5;}     // DOES NOT COMPILE
+```
+We tried to redeclare a, which is not allowed. By contrast, the following line is okay because it uses a different variable name:
+```
+(a, b) -> { int c = 0; return 5;}
+```
+
+# PREDICATES
+
+In our earlier example, we created an interface with one method:
+```
+boolean test(Animal a);
+```
+Lambdas work with interfaces that have only one method. These are called functional interfaces—interfaces that can be used with functional programming. (It's actually more complicated than this, but for the OCA exam this definition is fine.)
+    
+Luckily, Java recognizes that this is a common problem and provides such an interface for us. It's in the package java.util.function and the gist of it is as follows:
+```
+public interface Predicate<T> {
+  boolean test(T t);
+}
+```
+
+This means we don't need our own interface anymore and can put everything related to our search in one class:
+```
+1: import java.util.*;
+2: import java.util.function.*;
+3: public class PredicateSearch {
+4:   public static void main(String[] args) {
+5:     List<Animal> animals = new ArrayList<Animal>();
+6:     animals.add(new Animal("fish", false, true));
+7:
+8:     print(animals, a -> a.canHop());
+9:   }
+10:  private static void print(List<Animal> animals, Predicate<Animal> checker) {
+11:    for (Animal animal : animals) {
+12:      if (checker.test(animal))
+13:         System.out.print(animal + " ");
+14:     }
+15:     System.out.println();
+16:  }
+17: }
+```
+Java 8 even integrated the Predicate interface into some existing classes. There is only one you need to know for the exam. ArrayList declares a removeIf() method that takes a Predicate. 
+Imagine we have a list of names for pet bunnies. We decide we want to remove all of the bunny names that don't begin with the letter h because our little cousin really wants us to choose an H name. We could solve this problem by writing a loop. Or we could solve it in one line:
+```
+3: List<String> bunnies = new ArrayList<>();
+4: bunnies.add("long ear");
+5: bunnies.add("floppy");
+6: bunnies.add("hoppy");
+7: System.out.println(bunnies);     // [long ear, floppy, hoppy]
+8: bunnies.removeIf(s -> s.charAt(0) != 'h');
+9: System.out.println(bunnies);     // [hoppy]
+```
+Line 8 takes care of everything for us. It defines a predicate that takes a String and returns a boolean. The removeIf() method does the rest.
+For the OCA exam, you only need to know how to implement lambda expressions that use the Predicate interface. Remember the one method in the interface called test()? It takes any one reference type parameter and returns a boolean. 
