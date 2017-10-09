@@ -190,3 +190,168 @@ It actually does compile.
 It can be assigned as many times as we like. Line 15 declares a final variable without initializing it. This means we can initialize it exactly once in a static block. Line 22 doesn't compile because this is the second attempt. Line 16 declares a final variable and initializes it at the same time. We are not allowed to assign it again, so line 21 doesn't compile. Line 17 declares a final variable that never gets initialized. The compiler gives a compiler error because it knows that the static blocks are the only place the variable could possibly get initialized. Since the programmer forgot, this is clearly an error.
 - **Try to Avoid Static and Instance Initializers**. Using static and instance initializers can make your code much harder to read. Everything that could be done in an instance initializer could be done in a constructor instead. The constructor approach is easier to read. There is a common case to use a static initializer: when you need to initialize a static field and the code to do so requires more than one line. This often occurs when you want to initialize a collection like an ArrayList. When you do need to use a static initializer, put all the static initialization in the same block. That way, the order is obvious.
 
+## Static Imports
+
+There is another type of import called a static import. Regular imports are for importing classes. Static imports are for importing static members of classes.
+
+```
+import java.util.List;
+import static java.util.Arrays.asList;          // static import
+public class StaticImports {
+  public static void main(String[] args) {
+    List<String> list = asList("one", "two");     // no Arrays.
+  } }
+```
+In this example, we are specifically importing the asList method. This means that any time we refer to asList in the class, it will call Arrays.asList().
+
+- The exam will try to trick you with misusing static imports. This example shows almost everything you can do wrong. Can you figure out what is wrong with each one?
+```
+Line 1 tries to use a static import to import a class. Remember that static imports are only for importing static members. Regular imports are for importing a class. Line 3 tries to see if you are paying attention to the order of keywords. The syntax is import static and not vice versa. Line 6 is sneaky. We imported the asList method on line 2. However, we did not import the Arrays class anywhere. This makes it okay to write asList("one"); but not Arrays.asList(“one”);.
+
+There's only one more scenario with static imports. In Chapter 1, you learned that importing two classes with the same name gives a compiler error. This is true of static imports as well. The compiler will complain if you try to explicitly do a static import of two methods with the same name or two static variables with the same name. For example:
+```
+import static statics.A.TYPE;
+import static statics.B.TYPE;     // DOES NOT COMPILE
+```
+# Passing Data Among Methods
+Java is a “pass-by-value” language. This means that a copy of the variable is made and the method receives that copy. Assignments made in the method do not affect the caller. Let's look at an example:
+```
+2: public static void main(String[] args) {
+3:   int num = 4;
+4:   newNumber(5);
+5:   System.out.println(num);     // 4
+6: }
+7: public static void newNumber(int num) {
+8:   num = 8;
+9: }
+```
+# Overloading Methods
+- Method overloading occurs when there are different method signatures with the same name but different type parameters
+- Now let's look at an example that is not valid overloading:
+```
+public void fly(int numMiles) { }
+public int fly(int numMiles) { }     // DOES NOT COMPILE
+```
+This method doesn't compile because it only differs from the original by return type.
+    
+What about these two? Why does the second not compile?
+```
+public void fly(int numMiles) { }
+public static void fly(int numMiles) { }     // DOES NOT COMPILE
+```
+Again, the parameter list is the same. The only difference is that one is an instance method and one is a static method.
+## Overloading and Varargs
+Which method do you think is called if we pass an int[]?
+```
+public void fly(int[] lengths) { }
+public void fly(int… lengths) { }     // DOES NOT COMPILE
+```
+Trick question! Remember that Java treats varargs as if they were an array
+
+## Autoboxing
+
+```
+public void fly(int numMiles) { }
+public void fly(Integer numMiles) { }
+```
+Java will match the int numMiles version. Java tries to use the most specific parameter list it can find. When the primitive int version isn't present, it will autobox. However, when the primitive int version is provided, there is no reason for Java to do the extra work of autoboxing.
+
+## Reference Types
+
+Given the rule about Java picking the most specific version of a method that it can, what do you think this code outputs?
+```
+public class ReferenceTypes {
+  public void fly(String s) {
+    System.out.print("string ");
+  }
+  public void fly(Object o) {
+    System.out.print("object ");
+  }
+  public static void main(String[] args) {
+    ReferenceTypes r = new ReferenceTypes();
+    r.fly("test");
+    r.fly(56);
+  } }
+```
+The answer is "string object". 
+
+## Primitives
+What do you think happens here?
+```
+public class Plane {
+  public void fly(int i) {
+    System.out.print("int ");
+  }
+  public void fly(long l) {
+    System.out.print("long ");
+  }
+  public static void main(String[] args) {
+     Plane p = new Plane();
+     p.fly(123);
+     p.fly(123L);
+  } }
+```
+The answer is int long. The first call passes an int and sees an exact match. The second call passes a long and also sees an exact match. If we comment out the overloaded method with the int parameter list, the output becomes long long. Java has no problem calling a larger primitive. However, it will not do so unless a better match is not found. 
+    
+Note that Java can only accept wider types. An int can be passed to a method taking a long parameter. Java will not automatically convert to a narrower type. If you want to pass a long to a method taking an int parameter, you have to add a cast to explicitly say narrowing is okay.
+
+# Creating Constructors
+
+- If you don't say otherwise, Java gives you the one with the most granular scope, which is the parameter. Using this.name tells Java you want the instance variable.
+- Remember that a default constructor is only supplied if there are no constructors present
+
+## Overloading Constructors
+
+- When this is used as if it were a method, Java calls another constructor on the same instance of the class.
+- this() has one special rule you need to know. If you choose to call it, the this() call must be the first noncommented statement in the constructor
+
+# Final Fields
+
+As you saw earlier in the chapter, final instance variables must be assigned a value exactly once. We saw this happen in the line of the declaration and in an instance initializer. There is one more location this assignment can be done: in the constructor.
+```
+public class MouseHouse {
+  private final int volume;
+  private final String name = "The Mouse House";
+  public MouseHouse(int length, int width, int height) {
+   volume = length * width * height;
+  }}
+```
+The constructor is part of the initialization process, so it is allowed to assign final instance variables in it. By the time the constructor completes, all final instance variables must have been set.
+
+# Order of Initialization
+
+Chapter 1 covered the order of initialization. Now that you've learned about static initializers, it is time to revisit that. Unfortunately, you do have to memorize this list. We'll give you lots of practice, but you do need to know this order by heart.
+
+- If there is a superclass, initialize it first (we'll cover this rule in the next chapter. For now, just say “no superclass” and go on to the next rule.)
+- Static variable declarations and static initializers in the order they appear in the file.
+- Instance variable declarations and instance initializers in the order they appear in the file.
+- The constructor.
+
+The next example is a little harder. Keep in mind that the four rules apply only if an object is instantiated. If the class is referred to without a new call, only rules 1 and 2 apply. The other two rules relate to instances and constructors. They have to wait until there is code to instantiate the object.
+
+```
+1: public class InitializationOrder {
+2:   private String name = "Torchie";
+3:   { System.out.println(name); }
+4:   private static int COUNT = 0;
+5:   static { System.out.println(COUNT); }
+6:   { COUNT++;  System.out.println(COUNT); }
+7:   public InitializationOrder() {
+8:     System.out.println("constructor");
+9:   }
+10:  public static void main(String[] args) {
+11:    System.out.println("read to construct");
+12:    new InitializationOrder();
+13:  }
+14: }
+```
+The output looks like this:
+```
+0
+read to construct
+Torchie
+1
+constructor
+```
+
+
