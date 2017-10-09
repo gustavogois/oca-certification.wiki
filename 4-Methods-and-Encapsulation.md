@@ -206,6 +206,14 @@ In this example, we are specifically importing the asList method. This means tha
 
 - The exam will try to trick you with misusing static imports. This example shows almost everything you can do wrong. Can you figure out what is wrong with each one?
 ```
+1: import static java.util.Arrays; // DOES NOT COMPILE
+2: import static java.util.Arrays.asList;
+3: static import java.util.Arrays.*;  // DOES NOT COMPILE
+4: public class BadStaticImports {
+5:   public static void main(String[] args) {
+6:    Arrays.asList("one");  // DOES NOT COMPILE
+7:  } }
+```
 Line 1 tries to use a static import to import a class. Remember that static imports are only for importing static members. Regular imports are for importing a class. Line 3 tries to see if you are paying attention to the order of keywords. The syntax is import static and not vice versa. Line 6 is sneaky. We imported the asList method on line 2. However, we did not import the Arrays class anywhere. This makes it okay to write asList("one"); but not Arrays.asList(“one”);.
 
 There's only one more scenario with static imports. In Chapter 1, you learned that importing two classes with the same name gives a compiler error. This is true of static imports as well. The compiler will complain if you try to explicitly do a static import of two methods with the same name or two static variables with the same name. For example:
