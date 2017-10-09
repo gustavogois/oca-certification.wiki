@@ -603,3 +603,14 @@ Imagine we have a list of names for pet bunnies. We decide we want to remove all
 ```
 Line 8 takes care of everything for us. It defines a predicate that takes a String and returns a boolean. The removeIf() method does the rest.
 For the OCA exam, you only need to know how to implement lambda expressions that use the Predicate interface. Remember the one method in the interface called test()? It takes any one reference type parameter and returns a boolean. 
+
+# Exercises
+
+Which of the following compile? (Choose all that apply)
+final static void method4() { }
+public final int void method() { }
+private void int method() { }
+static final void method3() { }
+void final method() {}
+void public method() { }
+Resp. A, D. Options A and D are correct because the optional specifiers are allowed in any order. Options B and C are incorrect because they each have two return types. Options E and F are incorrect because the return type is before the optional specifier and access modifier, respectively.
