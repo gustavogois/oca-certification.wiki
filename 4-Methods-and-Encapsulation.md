@@ -615,3 +615,64 @@ For the OCA exam, you only need to know how to implement lambda expressions that
     - f. void public method() { }
     
 Resp. A, D. Options A and D are correct because the optional specifiers are allowed in any order. Options B and C are incorrect because they each have two return types. Options E and F are incorrect because the return type is before the optional specifier and access modifier, respectively.
+
+- How many compiler errors are in the following code?
+```
+1: public class RopeSwing {
+2:   private static final String leftRope;
+3:   private static final String rightRope;
+4:   private static final String bench;
+5:   private static final String name = "name";
+6:   static {
+7:     leftRope = "left";
+8:     rightRope = "right";
+9:   }
+10:   static {
+11:     name = "name";
+12:     rightRope = "right";
+13:   }
+14:   public static void main(String[] args) {
+15:     bench = "bench";
+16:   }
+17: }
+```
+E. static final variables must be set exactly once, and it must be in the declaration line or in a static initialization block. Line 4 doesn't compile because bench is not set in either of these locations. Line 15 doesn't compile because final variables are not allowed to be set after that point. Line 11 doesn't compile because name is set twice: once in the declaration and again in the static block. Line 12 doesn't compile because rightRope is set twice as well. Both are in static initialization blocks.
+
+- Which of the following can replace line 2 to make this code compile? (Choose all that apply)
+```
+1: import java.util.*;
+2: // INSERT CODE HERE
+3: public class Imports {
+4:  public void method(ArrayList<String> list) {
+5:    sort(list);
+6:  }
+7: }
+```
+    - a. import static java.util.Collections;
+    - b. import static java.util.Collections.*;
+    - c. import static java.util.Collections.sort(ArrayList<String>);
+    - d. static import java.util.Collections;
+    - e. static import java.util.Collections.*;
+    - f. static import java.util.Collections.sort(ArrayList<String>);
+    
+B. The two valid ways to do this are import static java.util.Collections.*; and import static java.util.Collections.sort;. Option A is incorrect because you can only do a static import on static members. Classes such as Collections require a regular import. Option C is nonsense as method parameters have no business in an import. Options D, E, and F try to trick you into reversing the syntax of import static.
+
+- What is the result of the following program?
+```
+1: public class Squares {
+2:   public static long square(int x) {
+3:     long y = x * (long) x;
+4:     x = -1;
+5:     return y;
+6:   }
+7:   public static void main(String[] args) {
+8:     int value = 9;
+9:     long result = square(value);
+10:     System.out.println(value);
+11:   } }
+```
+    - a. -1
+    - b. 9
+    - c. 81
+    - d. Compiler error on line 9.
+    - e. Compiler error on a different line.
