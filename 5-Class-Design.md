@@ -169,3 +169,58 @@ Marsupial walks on two legs: true
 Kangaroo hops on two legs: true
 ```
 In this example, the isBiped() method is overridden, not hidden, in the child class. Therefore, it is replaced at runtime in the parent class with the call to the child class's method.
+    
+Make sure you understand these examples as they show how hidden and overridden methods are fundamentally different. 
+
+# Creating final methods
+
+In this example, the method hasFeathers() is marked as final in the parent class Bird, so the child class Penguin cannot override the parent method, resulting in a compiler error. Note that whether or not the child method used the final keyword is irrelevant—the code will not compile either way.
+
+```
+public class Bird {
+  public final boolean hasFeathers() {
+    return true;
+  }
+}
+public class Penguin extends Bird {
+  public final boolean hasFeathers() { // DOES NOT COMPILE
+    return false;
+  }
+}
+```
+
+# Inheriting Variables
+
+Luckily, the rules for variables with the same name in the parent and child classes are a lot simpler, because Java doesn't allow variables to be overridden but instead hidden.
+
+## Hiding Variables
+
+When you hide a variable, you define a variable with the same name as a variable in a parent class. This creates two copies of the variable within an instance of the child class: one instance defined for the parent reference and another defined for the child reference.
+    
+As when hiding a static method, you can't override a variable; you can only hide it. Also similar to hiding a static method, the rules for accessing the parent and child variables are quite similar. If you're referencing the variable from within the parent class, the variable defined in the parent class is used. Alternatively, if you're referencing the variable from within a child class, the variable defined in the child class is used. Likewise, you can reference the parent value of the variable with an explicit use of the super keyword. Consider the following example:
+
+```
+public class Rodent {
+  protected int tailLength = 4;
+  public void getRodentDetails() {
+    System.out.println("[parentTail="+tailLength+"]");
+  }
+}
+public class Mouse extends Rodent {
+  protected int tailLength = 8;
+  public void getMouseDetails() {
+    System.out.println("[tail="+tailLength +",parentTail="+super.tailLength+"]");
+  }
+  public static void main(String[] args) {
+    Mouse mouse = new Mouse();
+    mouse.getRodentDetails();
+    mouse.getMouseDetails();
+  }
+}
+```
+This code compiles without issue and outputs the following when executed:
+```
+[parentTail=4]
+[tail=8,parentTail=4]
+```
+
