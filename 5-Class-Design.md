@@ -127,7 +127,7 @@ public class Penguin extends Bird {
 
 # Inheriting Variables
 
-Luckily, the rules for variables with the same name in the parent and child classes are a lot simpler, because Java doesn't allow variables to be overridden but instead hidden.
+Luckily, the rules for variables with the same name in the parent and child classes are a lot simpler, because **Java doesn't allow variables to be overridden but instead hidden.**
 
 ## Hiding Variables
 
