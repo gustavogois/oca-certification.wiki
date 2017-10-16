@@ -434,4 +434,27 @@ Although this code will compile without issue, it will throw a ClassCastExceptio
 
 A virtual method is a method in which the specific implementation is not determined until runtime. In fact, all non-final, non-static, and non-private Java methods are considered virtual methods, since any of them can be overridden at runtime
 
+# Exercícios
 
+- prior to Java 8 all interface methods would be assumed to be abstract. Since Java 8 now includes default and static methods and they are never abstract, you cannot assume the abstract modifier will be implicitly applied to all methods by the compiler.
+
+- Which of the following may only be hidden and not overridden? (Choose all that apply)
+    - private instance methods
+    - protected instance methods
+    - public instance methods
+    - static methods
+    - public variables
+    - private variables
+    
+    - Resp.: A, D, E, F. First off, options B and C are incorrect because protected and public methods may be overridden, not hidden. Option A is correct because private methods are always hidden in a subclass. Option D is also correct because static methods cannot be overridden, only hidden. Options E and F are correct because variables may only be hidden, regardless of the access modifier.
+
+- Which statements are true for both abstract classes and interfaces? (Choose all that apply)
+    - All methods within them are assumed to be abstract.
+    - Both can contain public static final variables.
+    - Both can be extended using the extend keyword.
+    - Both can contain default methods.
+    - Both can contain static methods.
+    - Neither can be instantiated directly.
+    - Both inherit java.lang.Object.
+    
+    - Resp.: B, C, E, F. Option A is wrong, because an abstract class may contain concrete methods. Since Java 8, interfaces may also contain concrete methods in form of static or default methods. Although all variables in interfaces are assumed to be public static final, abstract classes may contain them as well, so option B is correct. Both abstract classes and interfaces can be extended with the extends keyword, so option C is correct. Only interfaces can contain default methods, so option D is incorrect. Both abstract classes and interfaces can contain static methods, so option E is correct. Both structures require a concrete subclass to be instantiated, so option F is correct. Finally, though an instance of an object that implements an interface inherits java.lang.Object, the interface itself doesn't; otherwise, Java would support multiple inheritance for objects, which it doesn't. Therefore, option G is incorrect.
