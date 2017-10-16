@@ -43,7 +43,7 @@ A hidden method occurs when a child class defines a static method with the same 
     
 # Overriding vs. Hiding Methods
 
-In our description of hiding of static methods, we indicated there was a distinction between overriding and hiding methods. Unlike overriding a method, in which a child method replaces the parent method in calls defined in both the parent and child, hidden methods only replace parent methods in the calls defined in the child class.
+In our description of hiding of static methods, we indicated there was a distinction between overriding and hiding methods. **Unlike overriding a method, in which a child method replaces the parent method in calls defined in both the parent and child, hidden methods only replace parent methods in the calls defined in the child class.**
     
 Let's take a look at an example:
 
