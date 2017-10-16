@@ -41,24 +41,6 @@ A hidden method occurs when a child class defines a static method with the same 
 - If the method returns a value, it must be the same or a subclass of the method in the parent class, known as covariant return types.
 - The method defined in the child class must be marked as static if it is marked as static in the parent class (method hiding). Likewise, the method must not be marked as static in the child class if it is not marked as static in the parent class (method overriding).
     
-Let's review some examples of the new rule:
-```
-public class Bear {
-  public static void eat() {
-    System.out.println("Bear is eating");
-  }
-}
-public class Panda extends Bear {
-  public static void eat() {
-    System.out.println("Panda bear is chewing");
-  }
-  public static void main(String[] args) {
-    Panda.eat();
-  }
-}
-```
-In this example, the code compiles and runs without issue. The eat() method in the child class hides the eat() method in the parent class. Because they are both marked as static, this is not considered an overridden method.
-
 # Overriding vs. Hiding Methods
 
 In our description of hiding of static methods, we indicated there was a distinction between overriding and hiding methods. Unlike overriding a method, in which a child method replaces the parent method in calls defined in both the parent and child, hidden methods only replace parent methods in the calls defined in the child class.
