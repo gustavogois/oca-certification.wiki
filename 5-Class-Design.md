@@ -10,8 +10,6 @@ It is possible in Java to prevent a class from being extended by marking the cla
 
 - In Java, the first statement of every constructor is either a call to another constructor within the class, using this(), or a call to a constructor in the direct parent class, using super() ... the Java compiler automatically inserts a call to the no-argument constructor super() if the first statement is not a call to the parent constructor.
 
-- What happens if the parent class doesn't have a no-argument constructor? Recall that the no-argument constructor is not required and only inserted if there is no constructor defined in the class. In this case, the Java compiler will not help and you must create at least one constructor in your child class that explicitly calls a parent constructor via the super() command. 
-
 ## Reviewing Constructor Rules
 
 - The first statement of every constructor is a call to another constructor within the class using this(), or a call to a constructor in the direct parent class using super().
