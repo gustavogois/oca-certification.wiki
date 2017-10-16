@@ -29,53 +29,7 @@ Overriding a method is not without limitations, though. The compiler performs th
 - The method in the child class may not throw a checked exception that is new or broader than the class of any exception thrown in the parent class method.
 - If the method returns a value, it must be the same or a subclass of the method in the parent class, known as covariant return types.
 
-Any time you see a method that appears to be overridden on the example, first check to make sure it is truly being overridden and not overloaded. Once you have confirmed it is being overridden, check that the access modifiers, return types, and any exceptions defined in the method are compatible with one another. Let's take a look at some example methods that use exceptions:
-
-```
-public class InsufficientDataException extends Exception {}
-public class Reptile {
-  protected boolean hasLegs() throws InsufficientDataException {
-    throw new InsufficientDataException();
-  }
-  protected double getWeight() throws Exception {
-    return 2;
-  }
-}
-public class Snake extends Reptile {
-  protected boolean hasLegs() {
-    return false;
-  }
-  protected double getWeight() throws InsufficientDataException{
-    return 2;
-  }
-}
-```
-
-Neither of the methods in the previous example violates the third rule of overriding methods, so the code compiles and runs without issue.
-
-```
-public class InsufficientDataException extends Exception {}
-public class Reptile {
-  protected double getHeight() throws InsufficientDataException {
-    return 2;
-  }
-  protected int getLength() {
-    return 10;
-  }
-}
-public class Snake extends Reptile {
-  protected double getHeight() throws Exception {  // DOES NOT COMPILE
-    return 2;
-  }
-  protected int getLength() throws InsufficientDataException { // DOES NOT COMPILE
-    return 10;
-  }
-}
-```
-
-Unlike the earlier example, neither of the methods in the child class of this code will compile.
-
-# Hiding Static Methods
+Any time you see a method that appears to be overridden on the example, first check to make sure it is truly being overridden and not overloaded. Once you have confirmed it is being overridden, check that the access modifiers, return types, and any exceptions defined in the method are compatible with one another. # Hiding Static Methods
 
 A hidden method occurs when a child class defines a static method with the same name and signature as a static method defined in a parent class. Method hiding is similar but not exactly the same as method overriding. First, the four previous rules for overriding a method must be followed when a method is hidden. In addition, a new rule is added for hiding a method, namely that the usage of the static keyword must be the same between parent and child classes. The following list summarizes the five rules for hiding a method:
 
