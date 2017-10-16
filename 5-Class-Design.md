@@ -223,4 +223,58 @@ This code compiles without issue and outputs the following when executed:
 [parentTail=4]
 [tail=8,parentTail=4]
 ```
+The important thing to remember is that there is no notion of overriding a member variable.
+
+## Don't Hide Variables in Practice
+Although Java allows you to hide a variable defined in a parent class with one defined in a child class, it is considered an extremely poor coding practice. For example, take a look at the following code, which uses a hidden variable length, marked as public in both parent and child classes.
+```
+public class Animal {
+  public int length = 2;
+}
+public class Jellyfish extends Animal {
+  public int length = 5;
+  public static void main(String[] args) {
+    Jellyfish jellyfish = new Jellyfish();
+    Animal animal = new Jellyfish();
+    System.out.println(jellyfish.length);
+    System.out.println(animal.length);
+  }
+}
+```
+This code compiles without issue. Here's the output:
+```
+5
+2
+```
+Notice the same type of object was created twice, but the reference to the object determines which value is seen as output. If the object Jellyfish was passed to a method by an Animal reference, as you'll see in the section “Understanding Polymorphism,” later in this chapter, the wrong value might be used.
+    
+Hiding variables makes the code very confusing and difficult to read, especially if you start modifying the value of the variable in both the parent and child methods, since it may not be clear which variable you're updating.
+    
+When defining a new variable in a child class, it is considered good coding practice to select a name for the variable that is not already a public, protected, or default variable in use in a parent class. Hiding private variables is considered less problematic because the child class did not have access to the variable in the parent class to begin with.
+
+# Creating Abstract Classes
+
+## Defining an Abstract Class
+
+- In fact, an abstract class is not required to include any abstract methods. Although an abstract class doesn't have to implement any abstract methods, an abstract method may only be defined in an abstract class
+
+- Next, we note that an abstract class cannot be marked as final for a somewhat obvious reason. By definition, an abstract class is one that must be extended by another class to be instantiated, whereas a final class can't be extended by another class. By marking an abstract class as final, you're saying the class can never be instantiated, so the compiler refuses to process the code.
+
+- Likewise, an abstract method may not be marked as final for the same reason that an abstract class may not be marked as final.
+
+- Finally, a method may not be marked as both abstract and private. This rule makes sense if you think about it. How would you define a subclass that implements a required method if the method is not accessible by the subclass itself? The answer is you can't, which is why the compiler will complain if you try 
+
+# Creating a Concrete Class
+
+- When working with abstract classes, it is important to remember that by themselves, they cannot be instantiated and therefore do not do much other than define static variables and methods
+
+- A concrete class is the first nonabstract subclass that extends an abstract class and is required to implement all inherited abstract methods. When you see a concrete class extending an abstract class on the exam, check that it implements all of the required abstract methods.
+
+# Abstract Class Definition Rules:
+
+- 1.Abstract classes cannot be instantiated directly.
+- 2.Abstract classes may be defined with any number, including zero, of abstract and nonabstract methods.
+- 3.Abstract classes may not be marked as private or final.
+- 4.An abstract class that extends another abstract class inherits all of its abstract methods as its own abstract methods.
+- 5.The first concrete class that extends an abstract class must provide an implementation for all of the inherited abstract methods.
 
