@@ -458,3 +458,38 @@ A virtual method is a method in which the specific implementation is not determi
     - Both inherit java.lang.Object.
     
     - Resp.: B, C, E, F. Option A is wrong, because an abstract class may contain concrete methods. Since Java 8, interfaces may also contain concrete methods in form of static or default methods. Although all variables in interfaces are assumed to be public static final, abstract classes may contain them as well, so option B is correct. Both abstract classes and interfaces can be extended with the extends keyword, so option C is correct. Only interfaces can contain default methods, so option D is incorrect. Both abstract classes and interfaces can contain static methods, so option E is correct. Both structures require a concrete subclass to be instantiated, so option F is correct. Finally, though an instance of an object that implements an interface inherits java.lang.Object, the interface itself doesn't; otherwise, Java would support multiple inheritance for objects, which it doesn't. Therefore, option G is incorrect.
+
+- 12.What is the output of the following code? 
+```
+1: interface Nocturnal {
+2:   default boolean isBlind() { return true; }
+3: }
+4: public class Owl implements Nocturnal {
+5:   public boolean isBlind() { return false; }
+6:     public static void main(String[] args) {
+7:     Nocturnal nocturnal = (Nocturnal)new Owl();
+8:     System.out.println(nocturnal.isBlind());
+9:     }
+10: }
+```
+This code compiles and runs without issue, outputting false, so option B is the correct answer. The first declaration of isBlind() is as a default interface method, assumed public. The second declaration of isBlind() correctly overrides the default interface method. Finally, the newly created Owl instance may be automatically cast to a Nocturnal reference without an explicit cast, although adding it doesn't break the code.
+
+- 14.Which statements are true about the following code? (Choose all that apply) 
+```
+1: interface HasVocalCords {
+2:   public abstract void makeSound();
+3: }
+4: public interface CanBark extends HasVocalCords {
+5:   public void bark();
+6: }
+```
+    
+B. A class that implements HasVocalCords must override the makeSound() method.
+     
+C. A class that implements CanBark inherits both the makeSound() and bark() methods.
+    
+Option B is incorrect, since an abstract class could implement HasVocalCords without the need to override the makeSound() method. Option C is correct; any class that implements CanBark automatically inherits its methods, as well as any inherited methods defined in the parent interface. 
+
+- False: Abstract methods cannot be overridden by a concrete subclass. true: abstract methods must be overridden by a concrete subclasse
+
+- 
