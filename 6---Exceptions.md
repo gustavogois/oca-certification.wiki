@@ -78,3 +78,55 @@ Errors extend the Error class. They are thrown by the JVM and should not be hand
 - 2.StackOverflowError Thrown by the JVM when a method calls itself too many times (this is called infinite recursion because the method typically calls itself without end)
 - 3.NoClassDefFoundErro Thrown by the JVM when a class that the code uses is available at compile time but not runtime
 
+# SUBCLASSES
+
+Now that you have a deeper understanding of exceptions, let's look at overriding methods with exceptions in the method declaration. When a class overrides a method from a superclass or implements a method from an interface, it's not allowed to add new checked exceptions to the method signature.
+    
+A subclass not declaring an exception is similar to a method declaring it throws an exception that it never actually throws. This is perfectly legal.
+    
+Similarly, a class is allowed to declare a subclass of an exception type. The idea is the same. The superclass or interface has already taken care of a broader type. Here's an example:
+```
+class Hopper {
+  public void hop() throws Exception { }
+}
+class Bunny extends Hopper {
+  public void hop() throws CanNotHopException { }
+}
+```
+Bunny could declare that it throws Exception directly, or it could declare that it throws a more specific type of Exception. It could even declare that it throws nothing at all.
+    
+This rule applies only to checked exceptions. The following code is legal because it has a runtime exception in the subclass's version:
+```
+class Hopper {
+  public void hop() { }
+}
+class Bunny extends Hopper {
+  public void hop() throws IllegalStateException { }
+}
+```
+The reason that it's okay to declare new runtime exceptions in a subclass method is that the declaration is redundant. Methods are free to throw any runtime exceptions they want without mentioning them in the method declaration.
+
+# PRINTING AN EXCEPTION
+There are three ways to print an exception. You can let Java print it out, print just the message, or print where the stack trace comes from. This example shows all three approaches:
+```
+5: public static void main(String[] args) {
+6:    try {
+7:     hop();
+8:    } catch (Exception e) {
+9:      System.out.println(e);
+10:     System.out.println(e.getMessage());
+11:     e.printStackTrace();
+12:   }
+13: }
+14: private static void hop() {
+15:   throw new RuntimeException("cannot hop");
+16: }
+```
+This code results in the following output:
+```
+java.lang.RuntimeException: cannot hop
+cannot hop
+java.lang.RuntimeException: cannot hop
+at trycatch.Handling.hop(Handling.java:15)
+at trycatch.Handling.main(Handling.java:7)
+```
