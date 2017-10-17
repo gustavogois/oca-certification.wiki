@@ -21,3 +21,60 @@ Throwable <- Error
 <tr><td>Checked exception </td><td>Subclass of Exception but not subclass of RuntimeException </td><td>Yes </td><td>Yes </td></tr>
 <tr><td>Error </td><td>Subclass of Error </td><td>No </td><td>No </td></tr>
 </table>
+
+- The code in the try block is run normally. If any of the statements throw an exception that can be caught by the exception type listed in the catch block, the try block stops running and execution goes to the catch statement. If none of the statements in the try block throw an exception that can be caught, the catch clause is not run.
+    
+You probably noticed the words “block” and “clause” used interchangeably. The exam does this as well, so we are getting you used to it. Both are correct. “Block” is correct because there are braces present. “Clause” is correct because they are part of a try statement.
+
+- try statements are like methods in that the curly braces are required even if there is only one statement inside the code blocks. if statements and loops are special in this respect as they allow you to omit the curly braces.
+
+- This code doesn't compile because the try block doesn't have anything after it. Remember, the point of a try statement is for something to happen if an exception is thrown. Without another clause, the try statement is lonely.
+```
+try {// DOES NOT COMPILE
+  fall();
+} 
+```
+
+## Adding a finally  Block
+
+- The try statement also lets you run code at the end with a finally clause regardless of whether an exception is thrown. (Sempre executa...)
+
+- On the OCA exam, a try statement must have catch and/or finally. Having both is fine. Having neither is a problem. On the OCP exam, you'll learn about a special syntax for a try statement called try-with-resources that allows neither a catch nor a finally block. On the OCA exam, you get to assume a try statement is just a regular try statement and not a try-with-resources statement.
+
+- System.exit
+    
+There is one exception to “the finally block always runs after the catch block” rule: Java defines a method that you call as System.exit(0);. The integer parameter is the error code that gets returned. System.exit tells Java, “Stop. End the program right now. Do not pass go. Do not collect $200.” When System.exit is called in the try or catch block, finally does not run.
+
+- the OCA exam can define basic exceptions to show you the hierarchy. You only need to do two things with this information. First, you must be able to recognize if the exception is a checked or an unchecked exception. Second, you need to determine if any of the exceptions are subclasses of the others.
+
+- A rule exists for the order of the catch blocks. Java looks at them in the order they appear. If it is impossible for one of the catch blocks to be executed, a compiler error about unreachable code occurs. This happens when a superclass is caught before a subclass. Remember, we warned you to pay attention to any subclass exceptions.
+
+# Recognizing Common Exception Types
+
+You need to recognize three types of exceptions for the OCA exam: runtime exceptions, checked exceptions, and errors.
+
+## Runtime Exceptions
+
+Runtime exceptions extend RuntimeException. They don't have to be handled or declared. They can be thrown by the programmer or by the JVM. Common runtime exceptions include the following:
+- 1.ArithmeticException Thrown by the JVM when code attempts to divide by zero
+- 2.ArrayIndexOutOfBoundsException Thrown by the JVM when code uses an illegal index to access an array
+- 3.ClassCastException Thrown by the JVM when an attempt is made to cast an exception to a subclass of which it is not an instance
+- 4.IllegalArgumentException Thrown by the programmer to indicate that a method has been passed an illegal or inappropriate argument
+- 5.NullPointerException Thrown by the JVM when there is a null reference where an object is required
+- 6.NumberFormatException Thrown by the programmer when an attempt is made to convert a string to a numeric type but the string doesn't have an appropriate format
+
+## Checked Exceptions
+
+Checked exceptions have Exception in their hierarchy but not RuntimeException. They must be handled or declared. They can be thrown by the programmer or by the JVM. Common runtime exceptions include the following:
+- 1.FileNotFoundException  Thrown programmatically when code tries to reference a file that does not exist
+- 2.IOException Thrown programmatically when there's a problem reading or writing a file
+
+For the OCA exam, you only need to know that these are checked exceptions. Also keep in mind that FileNotFoundException is a subclass of IOException, although the exam will remind you of that fact if it comes up. You'll see these two exceptions in more detail on the OCP exam.
+
+## Errors
+
+Errors extend the Error class. They are thrown by the JVM and should not be handled or declared. Errors are rare, but you might see these:
+- 1.ExceptionInInitializerError Thrown by the JVM when a static initializer throws an exception and doesn't handle it
+- 2.StackOverflowError Thrown by the JVM when a method calls itself too many times (this is called infinite recursion because the method typically calls itself without end)
+- 3.NoClassDefFoundErro Thrown by the JVM when a class that the code uses is available at compile time but not runtime
+
