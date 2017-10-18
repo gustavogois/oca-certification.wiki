@@ -130,3 +130,28 @@ java.lang.RuntimeException: cannot hop
 at trycatch.Handling.hop(Handling.java:15)
 at trycatch.Handling.main(Handling.java:7)
 ```
+
+# Exercises
+
+- 3.When are you required to use a finally block in a regular try statement (not a try-with-resources)? 
+    - A try statement is required to have a catch clause and/or finally clause. If it goes the catch route, it is allowed to have multiple catch clauses.
+
+- 4.Which exception will the following throw? 
+```
+Object obj = new Integer(3);
+String str = (String) obj;
+System.out.println(str);
+```
+The second line tries to cast an Integer to a String. Since String does not extend Integer, this is not allowed and a ClassCastException is thrown.
+
+- 5.Which of the following exceptions are thrown by the JVM? (Choose all that apply) 
+    - 1.ArrayIndexOutOfBoundsException
+    - 2.ExceptionInInitializerError
+    - 3.java.io.IOException
+    - 4.NullPointerException
+    - 5.NumberFormatException
+    
+    - Resp.: 5.A, B, D. java.io.IOException is thrown by many methods in the java.io package, but it is always thrown programmatically. The same is true for NumberFormatException; it is thrown programmatically by the wrapper classes of java.lang. The other three exceptions are all thrown by the JVM when the corresponding problem arises.
+
+Até a 14...
+
