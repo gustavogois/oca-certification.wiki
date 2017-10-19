@@ -153,5 +153,55 @@ The second line tries to cast an Integer to a String. Since String does not exte
     
     - Resp.: 5.A, B, D. java.io.IOException is thrown by many methods in the java.io package, but it is always thrown programmatically. The same is true for NumberFormatException; it is thrown programmatically by the wrapper classes of java.lang. The other three exceptions are all thrown by the JVM when the corresponding problem arises.
 
-Até a 14...
+- 14.Which of the following can be inserted on line 8 to make this code compile? (Choose all that apply) 
+```
+7: public void ohNo() throws IOException {
+8:   // INSERT CODE HERE
+9: }
+```
+    - System.out.println("it's ok");
+    - 2.throw new Exception();
+    - 3.throw new IllegalArgumentException();
+    - 4.throw new java.io.IOException();
+    - 5.throw new RuntimeException();
+    
+    - Resp: A method that declares an exception isn't required to throw one, making option A correct. Runtime exceptions can be thrown in any method, making options C and E correct. Option D matches the exception type declared and so is also correct. Option B is incorrect because a broader exception is not allowed.
+
+- 17.Which of the following can be inserted into Lion to make this code compile? (Choose all that apply) 
+```
+class HasSoreThroatException extends Exception {}
+class TiredException extends RuntimeException {}
+interface Roar {
+  void roar() throws HasSoreThroatException;
+}
+class Lion implements Roar {// INSERT CODE HERE
+}
+```
+    - 1.public void roar(){}
+    - 2.public void roar() throws Exception{}
+    - 3.public void roar() throws HasSoreThroatException{}
+    - 4.public void roar() throws IllegalArgumentException{}
+    - 5.public void roar() throws TiredException{}
+    
+    - Resp.: 17.A, C, D, E. The method is allowed to throw no exceptions at all, making option A correct. It is also allowed to throw runtime exceptions, making options D and E correct. Option C is also correct since it matches the signature in the interface.
+
+- 19.Which of the following can be inserted in the blank to make the code compile? (Choose all that apply) 
+```
+public static void main(String[] args) {
+  try {
+    System.out.println(“work real hard”);
+  } catch ( e) {
+  } catch (RuntimeException e) {
+  }
+}
+```
+    - 1.Exception
+    - 2.IOException
+    - 3.IllegalArgumentException
+    - 4.RuntimeException
+    - 5.StackOverflowError
+    - 6.None of the above.
+    
+    - Resp.: 19.C, E. Option C is allowed because it is a more specific type than RuntimeException. Option E is allowed because it isn't in the same inheritance tree as RuntimeException. It's not a good idea to catch either of these. Option B is not allowed because the method called inside the try block doesn't declare an IOException to be thrown. The compiler realizes that IOException would be an unreachable catch block. Option D is not allowed because the same exception can't be specified in two different catch blocks. Finally, option A is not allowed because it's more general than RuntimeException and would make that block unreachable.
+
 
