@@ -1,6 +1,6 @@
 # Comments
 
-The line with ferret is interesting in that it doesn't compile
+The line (abaixo) with ferret is interesting in that it doesn't compile
 
 ```
 /*
