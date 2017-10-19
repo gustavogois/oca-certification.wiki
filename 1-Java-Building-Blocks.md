@@ -15,11 +15,6 @@ The line (abaixo) with ferret is interesting in that it doesn't compile
  */
 ```
 
-# CLASSES VS. FILES
-
-- You can even put two classes in the same file. When you do so, at most one of the classes in the file is allowed to be public.
-- If you do have a public class, it needs to match the filename. public class Animal2 would not compile in a file named Animal.java.
-
 # Main Method
 
 - In general, it's good practice to use void for methods that change an object's state.
@@ -102,11 +97,6 @@ int million2 = 1_000_000;
     - double notByDecimal = 1000_.00;      // DOES NOT COMPILE
     - double annoyingButLegal = 1_00_0.0_0;  // this one compiles
 
-# Reference Types
-
-- Primitive types will give you a compiler error if you attempt to assign them null
-- Primitives do not have methods
-
 # DECLARING MULTIPLE VARIABLES
 
 - You can also declare and initialize multiple variables in the same statement. 
@@ -177,12 +167,31 @@ void	volatile	while
 
 # Review Questions / Study
 
-- Identifiers Names Rules
-    - the dot (.) is not allowed in identifiers
-    - variables are not allowed to begin with a digit
-
 - protected void finalize()
 
-- Attention! builders have no return, not even void!
-
 - Java DON'T allows operator overloading
+
+# Exercises
+
+Exercícios:
+
+- Construtores podem ter algum retorno, mesmo void?
+
+- Qual a ordem de inicialização considerando fields, instance initializer blocks and constructors?
+
+- Quais as capacidades de cada um dos tipos primitivos? Defina cada um deles.
+
+- Como se define um Octal? E um Hexadecimal?
+
+- Quais as regras para se adicionar underscore em literais?
+
+- Quais as regras para nomes de identificadores? Podem começar com que? Em seguida podem ter o que?
+
+- Provoque o erro causado pelo uso de uma variável local que é utilizada antes do seu uso. É um erro de compilação ou execução?
+E variáveis de instância e de classe?
+
+- Quais os valores default para variáveis de instância e de classe para tipos primitivos e objeto?
+
+- protected void finalize(). Quando ele é invocado? Ele pode não ser invocado? Existe alguma chance dele ser invocado duas vezes?
+
+- Java permite operator overloading?
