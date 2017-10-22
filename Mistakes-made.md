@@ -126,3 +126,60 @@ Override the getName() method with a concrete method in the Otter class.
 Answer: D, F, G. The code does not compile, since a class cannot inherit two interfaces that both define default methods with the same signature, unless the class implementing the interfaces overrides it with an abstract or concrete method. Therefore, option A is incorrect and options F and G are correct. The alternate approach is to make the getName() method abstract in the interfaces, because an interface may inherit two abstract methods with the same signature. The change must be made to both interfaces, though, so options B and C are incorrect if taken individually, and option D is correct since the changes are taken together.
 
 - Other question: Exception is checked exception!
+
+# Simulado 01
+
+Fixar:
+- Checked Exceptions incluem Exception e suas subclasses, exceto RuntimeException
+- Object vs. Reference
+    - O tipo do objeto determina quais propriedades do objetos existem em memória
+    - O tipo da referência do objeto determina quais métodos e variáveis são acessíveis
+- Exclusive OR (^) is only true se os operandos são diferentes
+- Em Java binary operator:
+    - Se dois valores tem tipos diferentes, Java automaticamente promove o MENOR para o MAIOR
+    - Se um é integral e o outro é floating-point, ele promove o integral para floating-point
+    - byte, short e char são primeiro promovidos para int, mesmo que nenhum dos operandos seja int!
+- casting primitive values
+    - Necessário sempre que vamos de um maior para um menor tipo (não encaixa) ou convertendo de um floating-point para um integral
+    - Com o compound assignment operator não precisamos fazer o cast, ele já faz
+- Lambda
+    - Mínimo: a -> a.canHop()
+    - (Animal a) -> {return a.canHop();}
+        - Lembrar que se não houver parâmetro, à esquerda da seta pode estar vazio
+		- Os parênteses são opcionais caso exista apenas um argumento
+        - O tipo do parâmetro é opcional
+        - Se houver apenas um statement, as chaves e ; são opcionais. Se houver chaves, não são opcionais
+        - 
+- Numbers sort before letters and uppercase sorts before lowercase
+- Sempre que o código começar com 1, ter atenção para verificar se não falta nenhum import!
+- Exception é uma Checked Exception
+- int[] e String[] não são compatíveis
+- Métodos de LocalDate podem ser chamados encadeados:
+```
+LocalDate date = LocalDate.of(2018, Month.APRIL, 30).plusMonths(-1).plusYears(20);
+```
+- Classes X Arquivos:
+    - Ao termos 2 classes em um arquivo serão gerados dois arquivos .class, um para cada classe.
+    - A questão da classe ter que ser do mesmo nome do arquivo é necessária para classes públicas apenas
+- String
+	- substring()
+	- charAt retorna um caracter. Portanto, se o retorno for para uma String, dará um erro de compilação.
+	- anonymous initializer só é permitido na declaração. Portanto o código abaixo NÃO compila
+```
+String[] grades; grades = {"B", "C"};
+```
+O código abaixo compila:
+```
+String[] grades = {"B", "C"};
+```
+- Array: Os parênteses podem ser antes ou após o nome da referência, com espaço ou sem.
+- Todos os métodos em uma interface são públicos, mesmo que não utilizemos a palavra public. Sendo assim, teremos um erro de compilação caso uma classe concreta implemente um desses métodos com o modificador de acesso default (vazio), pois será mais restrito que o da interface. Ou seja, tem que ser public!
+- Java 8 date and time classes estão no pacote java.time
+- Interfaces suportam heranças múltiplas!
+- Somente em 'case' statements, the terms must be compile-time constant values
+- Verificar se o main tem a assinatura correta!
+- Para usar += ou algo do tipo, a variável do lado esquerdo deve já ter sido inicializada. O código abaixo não compila, caso z não tenha sido inicializado:
+```
+int z += 4;
+```
+- Atenção ao não retorno (mesmo void!) do construtor!
