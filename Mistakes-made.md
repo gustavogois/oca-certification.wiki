@@ -147,7 +147,7 @@ Fixar:
     - (Animal a) -> {return a.canHop();}
         - Lembrar que se não houver parâmetro, à esquerda da seta pode estar vazio
 		- Os parênteses são opcionais caso exista apenas um argumento
-        - O tipo do parâmetro é opcional
+        - O tipo do parâmetro é opcional. No entanto, se especificar para um tem que especificar para todos.
         - Se houver apenas um statement, as chaves e ; são opcionais. Se houver chaves, não são opcionais
         - 
 - Numbers sort before letters and uppercase sorts before lowercase
@@ -183,3 +183,12 @@ String[] grades = {"B", "C"};
 int z += 4;
 ```
 - Atenção ao não retorno (mesmo void!) do construtor!
+
+# Segundo simulado
+
+- O correto é 'import static' e não o contrário
+- StringBuilder tem 4 construtores:
+    - StringBuilder()
+    - StringBuilder(CharSequence seq)
+    - StringBuilder(int capacity)
+    - StringBuilder(String str)
