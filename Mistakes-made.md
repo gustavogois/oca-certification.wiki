@@ -192,3 +192,7 @@ int z += 4;
     - StringBuilder(CharSequence seq)
     - StringBuilder(int capacity)
     - StringBuilder(String str)
+
+- StringBuilder não implementa o método equals. Compila, mas mesmo idênticas o resultado é false.
+
+- == dará erro de compilação se for utilizado para dois tipos de diferentes
