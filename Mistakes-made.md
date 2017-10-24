@@ -196,3 +196,17 @@ int z += 4;
 - StringBuilder não implementa o método equals. Compila, mas mesmo idênticas o resultado é false.
 
 - == dará erro de compilação se for utilizado para dois tipos de diferentes
+
+- Estando no mesmo pacote, acessos default e protected são permitidos
+
+- Uma vez que uma List não utiliza Generics, qualquer objeto pode ser adicionado nelas
+
+- Existe o List.remove(Object 0) e o List.remove(int index) 
+
+- Lambda: caso não haja parâmetro a ser passado, não é permitido ' -> 5', mas sim '() -> 5'
+
+- Um método não pode ser private e abstract
+
+- Dar uma lida novamente nos upcasts que são feitos em operações matemáticas
+
+- 
