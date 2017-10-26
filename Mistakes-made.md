@@ -217,4 +217,13 @@ int z += 4;
 
 - Se houver cases duplicados em um switch, um com um literal e outro com uma variável final, por exemplo, dará erro de compilação. As seguintes expressões são válidas em um case: case (int)'a': e case 1*1:
 
-- 
+- É possível criar uma lista da seguinte forma: 'List<Integer> l1 = new ArrayList();' ou 'List<Integer> l1 = new ArrayList<>();'
+
+- Lembrar do método main:
+    - antes de tudo tem que vir o modificador de acesso
+    - depois os opcionais: static / final
+    - depois o retorno
+
+- List.equals() comparar o conteúdo das duas listas
+
+- Como Java usa passagem por valor, o que é passado, no caso de um objeto, é uma cópia da referência do objeto. Sendo assim, se for feito um "reassignment" no objeto dentro do método, tudo o que for feito neste objeto não será percebido por quem invocou o método.
