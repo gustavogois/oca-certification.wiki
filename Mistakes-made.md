@@ -209,4 +209,12 @@ int z += 4;
 
 - Dar uma lida novamente nos upcasts que são feitos em operações matemáticas
 
+# Terceiro simulado
+
+- De uma classe filha não acessamos um método private de uma classe pai (super.*)
+
+- Se o programa tiver muitas instâncias para uma classe, o finalize() pode ser chamado várias vezes. Se o programa acabar antes da execução do garbage collection, finalize() nunca será chamado. Lembrando que o finalize() é invocado quando o objeto pela primeira vez sofre uma tentativa de ser limpo.
+
+- Se houver cases duplicados em um switch, um com um literal e outro com uma variável final, por exemplo, dará erro de compilação. As seguintes expressões são válidas em um case: case (int)'a': e case 1*1:
+
 - 
