@@ -13,7 +13,6 @@
 
 **Assume the following:**
 
-- **Missing package and import statements:** If sample code do not include package or import statements, and the question does not explicitly refer to these missing statements, then assume that all sample code is in the same package, or import statements exist to support them.
 - **No file or directory path names for classes:** If a question does not state the file names or directory locations of classes, then assume one of the following, whichever will enable the code to compile and run:
     - All classes are in one file
     - Each class is contained in a separate file, and all files are in one directory
