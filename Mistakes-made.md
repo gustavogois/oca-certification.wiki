@@ -227,3 +227,33 @@ int z += 4;
 - List.equals() comparar o conteúdo das duas listas
 
 - Como Java usa passagem por valor, o que é passado, no caso de um objeto, é uma cópia da referência do objeto. Sendo assim, se for feito um "reassignment" no objeto dentro do método, tudo o que for feito neste objeto não será percebido por quem invocou o método.
+
+- No overriding é possível declarar a mesma exceção ou uma mais específica. Além de runtime exception.
+
+- Decimal is not permitted in int. Exemplo não compila: int hundred = 100.00
+    - Lembrando que o contrário não é verdadeiro, ou seja, um int "cabe" em um double.
+
+- mm é minuto mas MM é mês. Portanto, para o exemplo abaixo:
+```
+LocalDateTime d = LocalDateTime.of(2015, 5, 10, 11, 22, 33)
+DateTimeFormatter f = DateTimeFormatter.ofPattern("hh:MM");
+System.out.println(d.format(f));
+```
+O resultado é 11:05
+
+- List.remove(Object) ao não encontrar, retorna false
+
+- Uma variável final static (ou static final) deve ser inicializada assim que declarada ou em um static initializer.
+
+- Datas:
+    - Ao criar uma data, para o mês, pode-se usar o enum Month ou passar o int (começando do 1)
+    - Lembrando que LocalDate.minus(...) deve ser assigned, do contrário, perde-se
+    - Um LocalTime pode ser criado: passando hora e minuto, hora-min-seg, hora-min-seg-nanoseg
+    - Um LocalDateTime pode ser criando combinando os dois objetos: LocalDateTime.of(date1, time1)
+    - Lembrando que só é possível criar utilizando os métodos statics of
+    - Date e Time são imutáveis, assim como String! 
+        - Lembrando que vc pode utilizar o chaining, vai funcionar, mas o resultado final deve ser atribuído à nova data.
+    - Existem cinco maneiras de criar um Period: ano, mês, semana, dia e ano-mes-dia
+        - Atenção! Chaining não funciona com Period! Apenas o último vale. Isso porque os Period.ofXXX são static
+
+- Lembrar que byte e short podem ser promovidos a int
